@@ -5,109 +5,785 @@
 <title>Bali Escape — 7 People / 5D4N</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
-:root{--ink:#142a2b;--cream:#f6f3eb;--sand:#e9dfcc;--teal:#2b7770;--mint:#b9d9ca;--coral:#ef8b69;--muted:#6d7b75}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 26px}
-.hero{min-height:690px;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(7,27,28,.76),rgba(7,27,28,.1)),url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=88') center/cover}
-nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
-.logo{font-weight:700;letter-spacing:.16em;font-size:12px}.navlinks{display:flex;gap:26px;font-size:12px;color:#e6eee9}.navlinks a{text-decoration:none;opacity:.9}
-.hero-content{position:relative;z-index:1;padding-top:105px;max-width:720px}
+:root{--ink:#142a2b;--cream:#f6f3eb;--sand:#e9dfcc;--teal:#2b7770;--mint:#b9d9ca;--coral:#ef8b69;--muted:#6d7b75;--line:#e3e8e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:auto;padding:0 26px}
+
+/* NAV */
+.topnav{position:sticky;top:0;z-index:50;background:#f6f3ebf2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:700;letter-spacing:.16em;font-size:12px;text-decoration:none;white-space:nowrap}
+.navlinks{display:flex;gap:6px;font-size:12px;font-weight:600;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{text-decoration:none;padding:8px 12px;border-radius:30px;color:var(--muted)}
+.navlinks a:hover,.navlinks a.on{background:#e2ece4;color:var(--teal)}
+
+/* HERO (grid, tidak ada elemen absolute yang saling tabrak) */
+.hero{color:#fff;background:linear-gradient(90deg,rgba(7,27,28,.82),rgba(7,27,28,.25)),url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85') center/cover;padding:84px 0 130px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:40px;align-items:center}
 .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);font-weight:700}
-h1,h2,h3{font-family:'Playfair Display',serif}h1{font-size:clamp(58px,9vw,112px);line-height:.91;margin:22px 0 24px;letter-spacing:-.055em}
-.hero p{font-size:17px;line-height:1.7;max-width:510px;color:#e4eeea}
-.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.pill{border:1px solid #ffffff65;border-radius:40px;padding:10px 15px;font-size:12px;backdrop-filter:blur(8px);background:#ffffff14}
-.scroll{position:absolute;bottom:35px;left:26px;font-size:10px;letter-spacing:.2em;color:#d7e4df}
-.float{position:absolute;right:9%;bottom:12%;width:220px;height:270px;border:1px solid #ffffff75;border-radius:130px 130px 18px 18px;overflow:hidden;transform:rotate(7deg);box-shadow:0 20px 50px #0005;animation:float 6s ease-in-out infinite}
-.float img{width:100%;height:100%;object-fit:cover}
-@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
-section{padding:94px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
-.kicker{color:var(--teal);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
-h2{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:10px 0 0;letter-spacing:-.035em}
-.lead{max-width:390px;color:var(--muted);font-size:14px;line-height:1.7}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-45px;position:relative;z-index:3}
-.stat{background:#fff;border-radius:16px;padding:22px;box-shadow:0 15px 40px #183a3010}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:clamp(50px,8vw,100px);line-height:.95;margin:22px 0 24px;letter-spacing:-.05em}
+.hero p{font-size:16px;line-height:1.7;max-width:520px;color:#e4eeea;margin:0}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.pill{border:1px solid #ffffff65;border-radius:40px;padding:9px 14px;font-size:12px;background:#ffffff1a}
+.heroimg{justify-self:center;width:230px;height:290px;border:1px solid #ffffff75;border-radius:140px 140px 18px 18px;overflow:hidden;transform:rotate(5deg);box-shadow:0 20px 50px #0005}
+.heroimg img{width:100%;height:100%;object-fit:cover}
+.cta{display:inline-block;margin-top:28px;background:var(--coral);color:#2b1308;font-weight:700;font-size:13px;padding:14px 22px;border-radius:40px;text-decoration:none}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-55px;position:relative;z-index:3}
+.stat{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 15px 40px #183a3012}
 .stat b{display:block;font-family:'Playfair Display';font-size:27px}.stat span{font-size:11px;color:var(--muted)}
-.days{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.day{background:white;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px #183a3010;transition:.35s transform,.35s box-shadow}
-.day:hover{transform:translateY(-7px);box-shadow:0 24px 55px #183a3020}
-.photo{height:260px;position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.day:hover .photo img{transform:scale(1.06)}
-.daynum{position:absolute;top:18px;left:18px;background:#f6f3ebed;border-radius:30px;padding:8px 13px;font-size:10px;font-weight:700;letter-spacing:.1em}
-.photo-label{position:absolute;bottom:17px;left:20px;color:white;text-shadow:0 2px 10px #0009;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
-.daybody{padding:24px 26px 27px}.daybody h3{font-size:29px;margin:0 0 8px}.daybody p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px}
-.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{background:#edf3ee;color:#32685f;border-radius:30px;padding:7px 10px;font-size:10px}
-.timeline{margin-top:20px;border-top:1px solid #e7ebe5;padding-top:16px;display:grid;gap:11px}
-.event{display:grid;grid-template-columns:75px 1fr;gap:10px;font-size:12px;line-height:1.5}.event time{font-weight:700;color:var(--teal)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.bigphoto{height:510px;border-radius:20px;overflow:hidden;position:relative}.bigphoto img{width:100%;height:100%;object-fit:cover}
-.bigphoto:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#102b2c99)}
-.bigphoto span{position:absolute;z-index:1;bottom:25px;left:28px;color:white;font-family:'Playfair Display';font-size:32px}
-.clublist{display:grid;gap:13px;margin-top:25px}.club{display:flex;align-items:center;gap:15px;padding:14px;background:white;border-radius:13px}
-.club .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e7f0e9;color:var(--teal);font-weight:700}
-.club b{font-size:13px}.club small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.note{background:#183b39;color:white;border-radius:18px;padding:25px 27px;margin-top:22px;font-size:12px;line-height:1.7}
-.budget{background:#e7eee6}.budgetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
-.budgetcard{background:#fff;border-radius:17px;padding:25px}.budgetcard h3{font-size:23px;margin:0 0 15px}.price{font-family:'Playfair Display';font-size:29px;color:var(--teal);margin:12px 0}.budgetcard p{font-size:12px;color:var(--muted);line-height:1.7}
-.total{background:var(--teal);color:white}.total .price{color:#fff}.total p{color:#e0eeea}
-footer{background:#122b2b;color:white;padding:60px 0}.footerrow{display:flex;justify-content:space-between;gap:30px;align-items:end}.footerrow h2{max-width:560px}.small{font-size:11px;color:#b7c9c1;line-height:1.7;max-width:350px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
-@media(max-width:760px){.navlinks{display:none}.hero{min-height:650px}.hero-content{padding-top:90px}.float{width:135px;height:170px;right:7%;bottom:7%}.stats{grid-template-columns:repeat(2,1fr);margin-top:-25px}.days,.split,.budgetgrid{grid-template-columns:1fr}.section-top{display:block}.lead{margin-top:15px}.bigphoto{height:330px}section{padding:68px 0}.footerrow{display:block}.footerrow .small{margin-top:24px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+section{padding:80px 0}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}
+.kicker{color:var(--teal);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:10px 0 0;letter-spacing:-.03em}
+.lead{max-width:400px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+
+/* HOME day cards */
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.day{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px #183a3010;transition:.3s transform,.3s box-shadow;display:flex;flex-direction:column}
+.day:hover{transform:translateY(-5px);box-shadow:0 24px 55px #183a3020}
+.photo{height:220px;position:relative;overflow:hidden;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.day:hover .photo img{transform:scale(1.05)}
+.daynum{position:absolute;top:16px;left:16px;background:#f6f3ebed;border-radius:30px;padding:7px 12px;font-size:10px;font-weight:700;letter-spacing:.1em}
+.photo-label{position:absolute;bottom:15px;left:18px;color:#fff;text-shadow:0 2px 10px #0009;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.daybody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.daybody h3{font-size:27px;margin:0}
+.daybody p{color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.optchips{display:grid;gap:9px;margin-top:auto}
+.optchip{display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fbfaf6;transition:.2s}
+.optchip:hover{border-color:var(--teal);background:#edf5ef}
+.optchip i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.optchip b{font-size:13px;display:block}.optchip small{font-size:11px;color:var(--muted)}
+.optchip em{margin-left:auto;font-style:normal;color:var(--teal);font-weight:700}
+
+/* generic */
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;font-weight:700;padding:10px 15px;border-radius:30px;border:1px solid var(--teal);color:var(--teal);background:transparent;transition:.2s}
+.btn:hover{background:var(--teal);color:#fff}
+.btn.solid{background:var(--teal);color:#fff}.btn.solid:hover{background:#1f5a54}
+.btn.map{border-color:#d6dccf;color:#355b54;background:#f2f6f1;padding:7px 12px;font-size:11px}.btn.map:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tag{background:#edf3ee;color:#32685f;border-radius:30px;padding:7px 11px;font-size:11px;display:inline-block}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+
+/* SUBPAGES */
+.pagehead{padding:36px 0 10px}
+.crumbs{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumbs a{text-decoration:none;color:var(--teal);font-weight:600}
+.pagehead h1{font-size:clamp(38px,6vw,68px);margin:14px 0 12px;letter-spacing:-.04em;line-height:1}
+.pagehead .lead{max-width:640px}
+.banner{height:300px;border-radius:22px;overflow:hidden;margin:26px 0;position:relative}
+.banner img{width:100%;height:100%;object-fit:cover}
+.banner span{position:absolute;left:24px;bottom:20px;color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 10px #0009}
+.optgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-bottom:30px}
+.optcard{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 40px #183a3010;display:flex;flex-direction:column}
+.optcard .photo{height:230px}
+.optcard .daybody{gap:12px}
+.optcard ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:12.5px;color:#3c524c}
+.optcard li{display:flex;gap:9px;line-height:1.5}.optcard li:before{content:"→";color:var(--teal);font-weight:700}
+.metarow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.meta{background:#fff;border-radius:14px;padding:14px 16px}
+.meta small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px}
+.meta b{font-size:13px;line-height:1.45;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 28px}
+
+.tl{display:grid;gap:0;position:relative;margin:10px 0 30px}
+.stop{display:grid;grid-template-columns:78px 18px minmax(0,1fr);gap:0 14px;position:relative}
+.stop .tm{font-weight:700;color:var(--teal);font-size:13px;padding-top:18px;text-align:right}
+.stop .rail{position:relative}
+.stop .rail:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#cfdcd2}
+.stop .rail:after{content:"";position:absolute;left:3px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--cream)}
+.stop:last-child .rail:before{bottom:auto;height:30px}
+.stop .card{background:#fff;border-radius:16px;padding:16px 18px;margin:8px 0;box-shadow:0 8px 24px #183a3008}
+.stop .card h4{margin:0 0 6px;font-size:15px}
+.stop .card p{margin:0 0 10px;font-size:13px;line-height:1.65;color:var(--muted)}
+.stop .card .tip{background:#fff6ee;border-left:3px solid var(--coral);padding:8px 11px;font-size:12px;line-height:1.55;color:#6b4430;border-radius:0 8px 8px 0;margin:0 0 10px}
+.stop .card.move{background:#eef4f0;box-shadow:none;border:1px dashed #b9cbbf}
+.stop .card.move h4{font-size:13px;color:var(--teal)}
+.note{background:#183b39;color:#fff;border-radius:18px;padding:22px 26px;margin:10px 0 24px;font-size:12.5px;line-height:1.75}
+.note b{color:var(--mint)}
+.switch{background:#e7eee6;border-radius:20px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:10px 0 24px}
+.switch b{font-family:'Playfair Display';font-size:22px;display:block}
+.switch small{color:var(--muted);font-size:12px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:10px 0 60px;flex-wrap:wrap}
+
+/* TRANSPORT */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 34px}
+.tcard{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px #183a3010}
+.tcard.rec{border:2px solid var(--teal)}
+.tcard .badge{display:inline-block;background:var(--teal);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;padding:5px 10px;border-radius:30px;margin-bottom:10px}
+.tcard h3{margin:0 0 6px;font-size:23px}
+.tcard .price{font-family:'Playfair Display';color:var(--teal);font-size:21px;margin:8px 0}
+.tcard p{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0 0 12px}
+.tcard .links{display:flex;gap:8px;flex-wrap:wrap}
+.tcard .links .btn{padding:8px 12px;font-size:11px}
+.h3s{font-size:30px;margin:44px 0 6px}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:12.5px;box-shadow:0 10px 30px #183a3010}
+table.cmp th,table.cmp td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+table.cmp th{background:#e7eee6;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.tablewrap{overflow-x:auto;border-radius:16px}
+
+/* BUDGET */
+.budget{background:#e7eee6}.budgetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.budgetcard{background:#fff;border-radius:17px;padding:24px}.budgetcard h3{font-size:23px;margin:0 0 12px}
+.price{font-family:'Playfair Display';font-size:28px;color:var(--teal);margin:10px 0}
+.budgetcard p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.total{background:var(--teal);color:#fff}.total .price{color:#fff}.total p{color:#e0eeea}
+
+footer{background:#122b2b;color:#fff;padding:56px 0}
+.footerrow{display:flex;justify-content:space-between;gap:30px;align-items:end}
+.footerrow h2{max-width:560px}.small{font-size:11px;color:#b7c9c1;line-height:1.7;max-width:350px}
+
+#app{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.heroimg{display:none}.hero{padding:70px 0 120px}}
+@media(max-width:760px){
+ .navlinks a{padding:7px 9px}.logo{display:none}
+ .stats{grid-template-columns:repeat(2,1fr);margin-top:-48px}
+ .days,.optgrid,.budgetgrid,.tgrid{grid-template-columns:1fr}
+ .section-top{display:block}.lead{margin-top:14px}
+ section{padding:62px 0}.footerrow{display:block}.footerrow .small{margin-top:22px}
+ .metarow{grid-template-columns:1fr}
+ .stop{grid-template-columns:52px 16px minmax(0,1fr);gap:0 8px}.stop .tm{font-size:11.5px}
+ .banner{height:200px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ================= FX / ANIMASI ================= */
+/* progress bar scroll */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--coral));z-index:9998;border-radius:0 3px 3px 0;transition:width .1s linear}
+
+/* custom cursor */
+html.fx,html.fx *{cursor:none!important}
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .25s,width .25s,height .25s,background .25s,border-color .25s,margin .25s}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--coral)}
+.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--teal)}
+html.fx.moved .cur-dot,html.fx.moved .cur-ring{opacity:1}
+.cur-ring.hov{width:62px;height:62px;margin:-31px 0 0 -31px;background:#2b777018;border-color:var(--coral)}
+.cur-ring.down{width:24px;height:24px;margin:-12px 0 0 -12px;background:#ef8b6933}
+.cur-dot.hov{transform:scale(.5)}
+
+/* trail */
+.spark{position:fixed;pointer-events:none;z-index:9997;font-size:14px;line-height:1;animation:spark .9s ease-out forwards;will-change:transform,opacity}
+@keyframes spark{0%{opacity:.95;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(var(--rot))}}
+
+/* click burst */
+.ripple{position:fixed;pointer-events:none;z-index:9996;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--coral);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(7);opacity:0}}
+.burst{position:fixed;pointer-events:none;z-index:9996;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%}
+
+/* reveal (pakai animation + property translate agar tidak bentrok dengan transform lain) */
+.rv{opacity:0}
+.rv.in{animation:rvIn .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rvIn{from{opacity:0;translate:0 30px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+.stop.rv.in{animation-name:rvSide}
+@keyframes rvSide{from{opacity:0;translate:-26px 0}to{opacity:1;translate:0 0}}
+
+/* 3D tilt cards */
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .18s ease-out,box-shadow .3s;will-change:transform}
+.tilt:hover{--ty:-6px;box-shadow:0 26px 60px #183a3026}
+.tilt.leave{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+
+/* buttons: magnetic + shine + press */
+.btn,.cta,.optchip{position:relative;overflow:hidden;transform:translate(var(--mx,0px),var(--my,0px));transition:transform .2s ease-out,background .2s,color .2s,box-shadow .25s,border-color .2s}
+.btn:hover,.cta:hover{box-shadow:0 10px 24px #2b77702e}
+.btn:active,.cta:active,.optchip:active{transform:translate(var(--mx,0px),var(--my,0px)) scale(.93)}
+.btn.solid:after,.cta:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.solid:hover:after,.cta:hover:after{left:130%}
+.optchip:hover i{animation:wob .5s}
+.optchip em{transition:transform .25s}.optchip:hover em{transform:translateX(6px)}
+@keyframes wob{25%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.1)}100%{transform:none}}
+.tag{transition:transform .2s,background .2s,color .2s}.tag:hover{transform:translateY(-3px) scale(1.07);background:var(--teal);color:#fff}
+.meta{transition:transform .25s,box-shadow .25s}.meta:hover{transform:translateY(-4px);box-shadow:0 12px 26px #183a3014}
+.stat{transition:transform .25s}.stat:hover{transform:translateY(-6px) rotate(-1deg)}
+.stop .card{transition:transform .25s,box-shadow .25s}.stop .card:hover{transform:translateX(6px);box-shadow:0 14px 34px #183a3016}
+.stop.in .rail:after{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 4px var(--cream),0 0 0 4px #2b777066}70%{box-shadow:0 0 0 4px var(--cream),0 0 0 14px #2b777000}100%{box-shadow:0 0 0 4px var(--cream),0 0 0 4px #2b777000}}
+.navlinks a{position:relative;transition:background .2s,color .2s,transform .2s}.navlinks a:hover{transform:translateY(-2px)}
+.logo{transition:letter-spacing .35s}.logo:hover{letter-spacing:.24em}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation:rise .8s .05s both}.hero p{animation:rise .9s .25s both}
+.hero .pill{animation:rise .8s both;transition:transform .25s,background .25s}.hero .pill:nth-child(1){animation-delay:.4s}.hero .pill:nth-child(2){animation-delay:.5s}.hero .pill:nth-child(3){animation-delay:.6s}
+.hero .pill:hover{transform:translateY(-4px) scale(1.05);background:#ffffff33}
+.hero .cta{animation:rise .8s .75s both,bob 2.8s 1.6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;translate:0 34px}to{opacity:1;translate:0 0}}
+@keyframes bob{50%{translate:0 -5px}}
+.heroimg{transform:rotate(5deg) translate(var(--px,0px),var(--py,0px));transition:transform .25s ease-out;animation:hfloat 6s ease-in-out infinite}
+@keyframes hfloat{50%{translate:0 -14px}}
+.bub{position:absolute;bottom:-30px;border-radius:50%;background:#ffffff22;border:1px solid #ffffff33;pointer-events:none;z-index:1;animation:bubUp linear infinite}
+@keyframes bubUp{to{transform:translateY(-780px) translateX(var(--sw,20px));opacity:0}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:1;pointer-events:none;overflow:hidden}
+.wave svg{width:200%;height:100%;animation:waveX 9s linear infinite}
+.wave svg+svg{position:absolute;left:0;top:14px;opacity:.55;animation-duration:14s;animation-direction:reverse}
+@keyframes waveX{to{transform:translateX(-50%)}}
+
+.banner img{transition:transform 1.4s ease}.banner:hover img{transform:scale(1.07)}
+.pager .btn:hover,.switch .btn:hover{transform:translate(var(--mx,0px),var(--my,0px)) translateY(-3px)}
+
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important}.cur-dot,.cur-ring,.spark,.ripple,.burst,.bub,.wave{display:none!important}html.fx,html.fx *{cursor:auto!important}.tilt{transform:none!important}}
+@media(hover:none){html.fx,html.fx *{cursor:auto!important}.cur-dot,.cur-ring{display:none}}
 </style>
 </head>
 <body>
-<header class="hero">
- <div class="wrap">
-  <nav><div class="logo">ISLAND NOTES / 001</div><div class="navlinks"><a href="#itinerary">ITINERARY</a><a href="#nightlife">NIGHTLIFE</a><a href="#budget">BUDGET</a></div></nav>
-  <div class="hero-content">
-   <div class="eyebrow">A little escape • Bali • 5 days 4 nights</div>
-   <h1>BALI,<br>HERE WE<br>COME.</h1>
-   <p>Tujuh orang, satu pulau, banyak cerita. Siang buat eksplorasi, sore mengejar sunset, malam tinggal pilih mau chill atau party.</p>
-   <div class="pills"><span class="pill">✈ Jakarta → Bali · 12.00</span><span class="pill">7 people</span><span class="pill">Family + office crew</span></div>
-  </div>
-  <div class="float"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=700&q=85" alt="Bali coastline"></div>
-  <div class="scroll">SCROLL TO EXPLORE ↓</div>
- </div>
-</header>
-<div class="wrap">
- <div class="stats reveal">
-  <div class="stat"><b>05</b><span>DAYS / 4 NIGHTS</span></div><div class="stat"><b>07</b><span>TRAVEL BUDDIES</span></div><div class="stat"><b>01</b><span>SHARED ADVENTURE</span></div><div class="stat"><b>∞</b><span>PHOTO MOMENTS</span></div>
- </div>
-</div>
-<main>
-<section id="itinerary"><div class="wrap">
- <div class="section-top reveal"><div><div class="kicker">The route / day by day</div><h2>Five days.<br>Different moods.</h2></div><p class="lead">Base menginap disarankan di Seminyak atau Kuta agar akses bandara, Canggu, dan area selatan relatif praktis. Waktu tempuh sangat bergantung traffic.</p></div>
- <div class="days">
-  <article class="day reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85" alt="Bali tropical resort"><span class="daynum">DAY 01</span><span class="photo-label">Arrival / Seminyak</span></div><div class="daybody"><h3>Touchdown & unwind</h3><p>Landing, check-in, cari makan enak, lalu nikmati malam pertama tanpa agenda yang terlalu padat.</p><div class="tags"><span class="tag">Easy pace</span><span class="tag">Dinner</span><span class="tag">Optional bar</span></div><div class="timeline"><div class="event"><time>12.00</time><span>Berangkat dari Jakarta</span></div><div class="event"><time>14.00*</time><span>Estimasi tiba di Bali, ambil bagasi</span></div><div class="event"><time>16.00</time><span>Check-in & istirahat</span></div><div class="event"><time>18.30</time><span>Dinner Seminyak</span></div><div class="event"><time>21.00+</time><span>Opsi La Favela / santai di hotel</span></div></div></div></article>
-  <article class="day reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=85" alt="Uluwatu Bali beach"><span class="daynum">DAY 02</span><span class="photo-label">South Bali / Uluwatu</span></div><div class="daybody"><h3>Cliffs, beach & sunset</h3><p>Seharian di selatan Bali: air biru, tebing kapur, pura di ujung tebing, lalu seafood saat malam.</p><div class="tags"><span class="tag">Melasti Beach</span><span class="tag">Uluwatu Temple</span><span class="tag">Jimbaran</span></div><div class="timeline"><div class="event"><time>08.30</time><span>Breakfast & berangkat</span></div><div class="event"><time>10.00</time><span>Melasti Beach / White Rock (opsional)</span></div><div class="event"><time>13.00</time><span>Lunch & GWK (opsional)</span></div><div class="event"><time>16.30</time><span>Uluwatu Temple, sunset</span></div><div class="event"><time>19.00</time><span>Seafood dinner Jimbaran</span></div></div></div></article>
-  <article class="day reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1200&q=85" alt="Ubud rice fields"><span class="daynum">DAY 03</span><span class="photo-label">Ubud / Highlands</span></div><div class="daybody"><h3>Green escape</h3><p>Ganti suasana ke Bali yang lebih hijau. Sawah, pasar seni, coffee stop, dan jalan santai di pusat Ubud.</p><div class="tags"><span class="tag">Tegallalang</span><span class="tag">Ubud Market</span><span class="tag">Cafe hopping</span></div><div class="timeline"><div class="event"><time>07.30</time><span>Breakfast & berangkat</span></div><div class="event"><time>09.30</time><span>Tegallalang Rice Terrace</span></div><div class="event"><time>12.00</time><span>Lunch dengan view alam</span></div><div class="event"><time>14.00</time><span>Ubud Palace & Market</span></div><div class="event"><time>16.00</time><span>Coffee stop, kembali ke hotel</span></div></div></div></article>
-  <article class="day reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1200&q=85" alt="Bali beach club sunset"><span class="daynum">DAY 04</span><span class="photo-label">Canggu / Berawa</span></div><div class="daybody"><h3>Pool day, then party</h3><p>Hari paling fleksibel: beach club siang sampai sore. Malamnya, yang mau lanjut bisa masuk ke nightlife scene.</p><div class="tags"><span class="tag">Beach club</span><span class="tag">Sunset</span><span class="tag">21+ nightlife</span></div><div class="timeline"><div class="event"><time>09.00</time><span>Late breakfast</span></div><div class="event"><time>11.00</time><span>FINNS / Atlas / La Brisa</span></div><div class="event"><time>17.00</time><span>Sunset, dinner & reset</span></div><div class="event"><time>21.00+</time><span>Vault / Atlas Super Club / opsi lain</span></div><div class="event"><time>Anytime</time><span>Family & non-party crew bisa pulang lebih awal</span></div></div></div></article>
-  <article class="day reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1200&q=85" alt="Bali breakfast tropical view"><span class="daynum">DAY 05</span><span class="photo-label">One last Bali morning</span></div><div class="daybody"><h3>Brunch & homebound</h3><p>Agenda ringan untuk oleh-oleh dan brunch. Jam berangkat ke bandara mengikuti jadwal pesawat pulang.</p><div class="tags"><span class="tag">Slow morning</span><span class="tag">Souvenirs</span><span class="tag">Airport</span></div><div class="timeline"><div class="event"><time>08.00</time><span>Breakfast & packing</span></div><div class="event"><time>10.00</time><span>Check-out</span></div><div class="event"><time>11.00</time><span>Brunch / oleh-oleh jika flight memungkinkan</span></div><div class="event"><time>—</time><span>Menuju bandara dengan buffer waktu cukup</span></div></div></div></article>
- </div>
- <p style="font-size:11px;color:var(--muted);margin-top:18px">*Jam tiba hari pertama hanya ilustrasi; sesuaikan dengan tiket dan durasi penerbangan aktual.</p>
-</div></section>
-<section id="nightlife" style="background:#e9e5d9"><div class="wrap"><div class="split">
- <div class="bigphoto reveal"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=85" alt="Nightlife lounge"><span>After dark, your call.</span></div>
- <div class="reveal"><div class="kicker">Optional / 21+ energy</div><h2>Choose your<br>night out.</h2><p class="lead">Tidak harus semua ikut party. Pisahkan agenda dengan titik jemput yang disepakati supaya keluarga dan teman kantor tetap nyaman.</p>
- <div class="clublist">
-  <div class="club"><div class="dot">01</div><div><b>FINNS Beach Club</b><small>Pool party & day-to-night energy · Berawa</small></div></div>
-  <div class="club"><div class="dot">02</div><div><b>Atlas Beach Club / Super Club</b><small>Venue besar, beach club + nightlife · Berawa</small></div></div>
-  <div class="club"><div class="dot">03</div><div><b>Vault</b><small>Nightclub option · Canggu/Berawa area</small></div></div>
-  <div class="club"><div class="dot">04</div><div><b>La Favela</b><small>Bar & club atmosphere · Seminyak</small></div></div>
- </div>
- <div class="note">Heads-up: cek event, batas usia, dress code, tiket, minimum spend, dan jam operasional langsung ke venue sebelum berangkat. Siapkan transport pulang; jangan menyetir setelah minum.</div>
- </div>
-</div></div></section>
-<section id="budget" class="budget"><div class="wrap"><div class="section-top reveal"><div><div class="kicker">Money talk / rough estimate</div><h2>Budget, without<br>the guesswork.</h2></div><p class="lead">Estimasi kasar per orang untuk 5H4M. Harga aktual bergantung tanggal, tiket pesawat, tipe kamar, pilihan makan, dan intensitas nightlife.</p></div>
- <div class="budgetgrid">
-  <div class="budgetcard reveal"><div class="kicker">01 / Core</div><h3>Trip essentials</h3><div class="price">Rp3,5–6,7 jt</div><p>Pesawat PP, penginapan 4 malam, dan transport lokal / mobil + driver.</p></div>
-  <div class="budgetcard reveal"><div class="kicker">02 / Experience</div><h3>Food & activities</h3><div class="price">Rp2,2–5,2 jt+</div><p>Makan, tiket atraksi, beach club, dan nightlife. Bisa lebih tinggi jika pilih daybed atau event premium.</p></div>
-  <div class="budgetcard total reveal"><div class="kicker" style="color:#c9e8dc">03 / Group estimate</div><h3>All-in rough range</h3><div class="price">Rp5,7–11,9 jt+</div><p>Per orang. Untuk 7 orang: sekitar Rp39,9–83,3 juta+, belum termasuk belanja pribadi dan upgrade.</p></div>
- </div>
-</div></section>
-</main>
-<footer><div class="wrap footerrow"><div><div class="eyebrow">Seven people. One island.</div><h2>Make room for<br>the unexpected.</h2></div><div class="small">Draft itinerary — belum termasuk booking dan konfirmasi harga. Kunci tanggal, jam penerbangan pulang, hotel, dan kendaraan sebelum finalisasi. Have a good one, Bali crew.</div></div></footer>
+<div class="topnav"><div class="wrap">
+  <a class="logo" href="#/">ISLAND NOTES / 001</a>
+  <nav class="navlinks" id="nav">
+    <a href="#/" data-r="home">HOME</a>
+    <a href="#/day/1" data-r="day">ITINERARY</a>
+    <a href="#/transport" data-r="transport">TRANSPORT</a>
+    <a href="#/budget" data-r="budget">BUDGET</a>
+  </nav>
+</div></div>
+
+<div id="app"></div>
+
+<footer><div class="wrap footerrow"><div><div class="eyebrow">Seven people. One island.</div><h2>Make room for<br>the unexpected.</h2></div><div class="small">Draft itinerary — belum termasuk booking dan konfirmasi harga. Jam & harga adalah estimasi; cek ulang ke venue/vendor sebelum berangkat. Kunci tanggal, jam penerbangan pulang, hotel, dan kendaraan sebelum finalisasi.</div></div></footer>
+
 <script>
-const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+/* ============ HELPERS ============ */
+const IMG={
+ resort:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85",
+ coast:"https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=85",
+ ubud:"https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1200&q=85",
+ club:"https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1200&q=85",
+ brunch:"https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1200&q=85",
+ night:"https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=85"
+};
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const dirs=(stops)=>{
+  const q=stops.filter(Boolean);
+  if(q.length<2)return maps(q[0]||"Bali");
+  const o=encodeURIComponent(q[0]),d=encodeURIComponent(q[q.length-1]);
+  const w=q.slice(1,-1).map(encodeURIComponent).join("%7C");
+  return "https://www.google.com/maps/dir/?api=1&origin="+o+"&destination="+d+(w?"&waypoints="+w:"")+"&travelmode=driving";
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============ DATA ============ */
+const HOTEL="Seminyak Bali";
+const AIRPORT="Bandara Internasional I Gusti Ngurah Rai";
+const DAYS=[
+{n:1,title:"Touchdown & unwind",area:"Arrival / Seminyak",img:IMG.resort,
+ intro:"Hari pertama sengaja ringan: mendarat, check-in, sunset, makan enak. Pilih mau santai di Seminyak atau lebih rame di Kuta–Legian.",
+ options:[
+ {id:1,name:"Sunset santai Seminyak",vibe:"Chill",img:IMG.coast,dur:"Sore – malam",
+  summary:"Check-in, sunset di Seminyak Beach, dinner Indonesian fine dining, lalu jalan santai di Eat Street.",
+  highlights:["Sunset Seminyak Beach","Dinner Merah Putih","Jalan Kayu Aya (Eat Street)"],
+  transport:"7 orang = 2 GrabCar/GoCar dari bandara, atau 1 Hiace/van pre-book (lebih praktis bawa koper). Hotel → pantai → resto bisa jalan kaki/ojol pendek di area Seminyak.",
+  stops:[
+   {t:"10.00",h:"Kumpul di Bandara Soekarno-Hatta",d:"Kumpul semua peserta, check-in bagasi, dan sarapan ringan. Domestik idealnya tiba 2 jam sebelum terbang.",q:"Bandara Soekarno-Hatta"},
+   {t:"12.00",h:"Terbang Jakarta → Bali",d:"Durasi terbang sekitar 2 jam 15 menit. Bali pakai WITA (+1 jam dari Jakarta), jadi jam di HP akan maju satu jam.",tip:"Taruh powerbank & dokumen di tas kabin. Cek jam keberangkatan di tiket final."},
+   {t:"15.15*",h:"Mendarat di Bandara Ngurah Rai (DPS)",d:"Ambil bagasi lalu keluar ke area kedatangan. Estimasi — sesuaikan dengan jam tiba di tiket kalian.",q:AIRPORT},
+   {t:"15.45",h:"Naik transfer ke hotel",d:"Kalau pakai Grab/Gojek: menuju lounge/titik jemput resmi di bandara. Kalau pre-book driver: konfirmasi titik jemput lewat chat. Jangan terima tawaran dari driver tidak resmi di dalam terminal.",q:"Grab Lounge Bandara Ngurah Rai Bali",tip:"Perjalanan bandara → Seminyak biasanya 30–60 menit tergantung macet."},
+   {t:"16.45",h:"Check-in hotel & istirahat",d:"Simpan koper, mandi, siap-siap sunset. Cek ulang jadwal tiap hari bareng grup.",q:HOTEL},
+   {t:"17.45",h:"Sunset di Seminyak Beach",d:"Jalan santai di pasir, foto grup, duduk di bean bag/bar pantai sambil nunggu matahari tenggelam.",q:"Seminyak Beach Bali"},
+   {t:"19.15",h:"Dinner di Merah Putih",d:"Resto Indonesian modern dengan interior megah. Reservasi dulu untuk 7 orang, terutama weekend.",q:"Merah Putih Restaurant Seminyak"},
+   {t:"21.00",h:"Walk di Jalan Kayu Aya (Eat Street)",d:"Opsional: cari dessert, kopi, atau langsung balik hotel buat istirahat sebelum besok full day.",q:"Jalan Kayu Aya Seminyak"}
+  ]},
+ {id:2,name:"Kuta–Legian active",vibe:"Lebih rame",img:IMG.club,dur:"Sore – tengah malam",
+  summary:"Sunset di Pantai Kuta, belanja & makan di Beachwalk, dinner Poppies Lane, dan opsional lanjut La Favela.",
+  highlights:["Sunset Pantai Kuta","Beachwalk Shopping Center","Opsi La Favela (21+)"],
+  transport:"Dari bandara ke Kuta paling dekat (±15–25 menit). Antar spot Kuta–Legian cukup pakai Grab/Gojek; 7 orang butuh 2 mobil.",
+  stops:[
+   {t:"10.00",h:"Kumpul di Bandara Soekarno-Hatta",d:"Check-in bagasi bareng, pastikan semua bawa KTP/identitas sesuai tiket.",q:"Bandara Soekarno-Hatta"},
+   {t:"12.00",h:"Terbang Jakarta → Bali",d:"Sekitar 2 jam 15 menit. Waktu Bali +1 jam dari Jakarta.",tip:"Cek jam tiket final; angka waktu di sini estimasi."},
+   {t:"15.15*",h:"Mendarat di Bandara Ngurah Rai (DPS)",d:"Ambil bagasi lalu menuju titik jemput transport.",q:AIRPORT},
+   {t:"15.45",h:"Transfer ke hotel",d:"Pakai Grab/Gojek via lounge resmi, taksi resmi bandara, atau van pre-book.",q:"Grab Lounge Bandara Ngurah Rai Bali"},
+   {t:"16.45",h:"Check-in & freshen up",d:"Istirahat sebentar sebelum keluar sore.",q:HOTEL},
+   {t:"17.30",h:"Sunset di Pantai Kuta",d:"Pantai paling ikonik, ramai dan seru untuk foto. Hindari tinggalkan barang tanpa dijaga.",q:"Pantai Kuta Bali"},
+   {t:"18.45",h:"Beachwalk Shopping Center",d:"Mall terbuka di tepi pantai, cocok buat cari oleh-oleh awal, makan ringan, atau sekadar jalan.",q:"Beachwalk Shopping Center Kuta"},
+   {t:"20.00",h:"Dinner di Poppies Restaurant",d:"Restoran klasik di area Poppies Lane, menu Indonesian dan western. Cocok untuk makan malam rame-rame.",q:"Poppies Restaurant Kuta Bali"},
+   {t:"21.30",h:"Opsional: La Favela",d:"Bar/club beratmosfer unik di Seminyak. Yang mau istirahat bisa langsung pulang hotel.",q:"La Favela Bali",tip:"21+, cek dress code & jam buka. Siapkan transport pulang, jangan menyetir setelah minum."}
+  ]}
+ ]},
+{n:2,title:"Cliffs, beach & sunset",area:"South Bali / Uluwatu",img:IMG.coast,
+ intro:"Seharian di selatan Bali: air biru, tebing kapur, pura di ujung tebing, dan seafood di pantai. Pilih rute pantai atau rute budaya.",
+ options:[
+ {id:1,name:"Pantai & tebing Uluwatu",vibe:"Alam & sunset",img:IMG.coast,dur:"08.30 – 21.30",
+  summary:"Melasti Beach, Suluban, Pura Luhur Uluwatu + Kecak Fire Dance, lalu seafood di Jimbaran.",
+  highlights:["Pantai Melasti","Pantai Suluban","Kecak Dance sunset","Seafood Jimbaran"],
+  transport:"Paling nyaman sewa mobil + driver (Hiace 10 seat, atau 2 Innova/Avanza) 10–12 jam. Rute jauh antar titik, ojol kadang susah di area tebing.",
+  stops:[
+   {t:"08.30",h:"Sarapan & berangkat dari hotel",d:"Sarapan di hotel, bawa air minum, topi, sunscreen, dan sandal nyaman. Mobil sewaan jemput di lobi.",q:HOTEL},
+   {t:"10.30",h:"Pantai Melasti",d:"Pantai berpasir putih dengan tebing kapur tinggi dan air biru. Main air, foto, dan santai di tepi pantai.",q:"Pantai Melasti Bali",tip:"Datang lebih pagi biar belum terlalu panas dan ramai."},
+   {t:"12.30",h:"Makan siang di Pantai Suluban",d:"Turun ke area tebing/gua dengan warung-warung dengan pemandangan laut. Siapkan tenaga untuk naik-turun tangga.",q:"Pantai Suluban Uluwatu"},
+   {t:"14.30",h:"Santai / ngopi sambil nunggu sore",d:"Waktu longgar untuk istirahat, ngopi, atau belanja kecil di area Uluwatu sebelum ke pura.",q:"Uluwatu Bali cafe"},
+   {t:"16.30",h:"Pura Luhur Uluwatu",d:"Pura di ujung tebing dengan pemandangan laut luas. Pakai kain/sarung yang disediakan. Awas monyet — simpan kacamata, topi, dan HP.",q:"Pura Luhur Uluwatu",tip:"Jaga barang berharga dari monyet. Pastikan semua sopan dalam berpakaian."},
+   {t:"18.00",h:"Kecak Fire Dance",d:"Pertunjukan tari Kecak saat matahari tenggelam di amfiteater pura. Datang lebih awal untuk dapat tempat duduk.",q:"Uluwatu Temple Kecak Fire Dance Amphitheater",tip:"Cek jadwal & tiket pertunjukan hari itu sebelum berangkat."},
+   {t:"19.45",h:"Seafood dinner di Jimbaran",d:"Makan malam di tepi pantai dengan meja di pasir. Tanyakan harga per kg seafood sebelum pesan.",q:"Menega Cafe Jimbaran"},
+   {t:"21.30",h:"Kembali ke hotel",d:"Perjalanan balik sekitar 45–60 menit dari Jimbaran.",q:HOTEL}
+  ]},
+ {id:2,name:"Culture & Pantai Pandawa",vibe:"Santai & ramah keluarga",img:IMG.resort,dur:"09.00 – 21.30",
+  summary:"GWK Cultural Park, Water Blow, Pantai Pandawa, sunset di Single Fin, lalu seafood Jimbaran.",
+  highlights:["GWK Cultural Park","Water Blow Nusa Dua","Pantai Pandawa","Sunset Single Fin"],
+  transport:"Mobil + driver paling pas karena banyak titik. Kalau hemat: 2 GrabCar tapi harus pesan tiap pindah lokasi.",
+  stops:[
+   {t:"09.00",h:"Garuda Wisnu Kencana (GWK) Cultural Park",d:"Taman budaya dengan patung Garuda Wisnu Kencana raksasa, plaza, dan pertunjukan budaya. Siapkan 2 jam untuk explore.",q:"Garuda Wisnu Kencana Cultural Park",tip:"Datang pagi sebelum terik; cek jadwal pertunjukan hari itu."},
+   {t:"11.30",h:"Water Blow Nusa Dua",d:"Spot ombak yang menghantam batu karang dan menyembur tinggi — paling seru saat ombak besar. Singgah singkat saja.",q:"Water Blow Nusa Dua"},
+   {t:"12.30",h:"Makan siang di Nusa Dua",d:"Pilih resto/warung di area Nusa Dua atau sekitar Pandawa, sambil istirahat di tempat sejuk.",q:"Restoran Nusa Dua Bali"},
+   {t:"14.00",h:"Pantai Pandawa",d:"Pantai dengan tebing-tebing terukir dan patung Pandawa. Cocok untuk main air dan foto.",q:"Pantai Pandawa Bali"},
+   {t:"16.30",h:"Menuju Uluwatu & ngopi",d:"Perjalanan ±30–45 menit, cari tempat duduk yang bagus untuk sunset.",q:"Uluwatu Bali"},
+   {t:"17.15",h:"Sunset di Single Fin",d:"Bar/kafe di tebing Uluwatu dengan pemandangan surfer dan sunset. Cek jam operasional dan kebijakan reservasi.",q:"Single Fin Bali Uluwatu",tip:"Biasanya penuh saat sunset; datang lebih awal untuk dapat spot."},
+   {t:"19.45",h:"Seafood dinner di Jimbaran",d:"Makan malam seafood di pantai. Konfirmasi harga sebelum memesan.",q:"Menega Cafe Jimbaran"},
+   {t:"21.30",h:"Kembali ke hotel",d:"Perjalanan balik ke Seminyak, istirahat untuk besok ke Ubud.",q:HOTEL}
+  ]}
+ ]},
+{n:3,title:"Green escape",area:"Ubud / Highlands",img:IMG.ubud,
+ intro:"Ganti suasana ke Bali yang hijau: sawah berundak, pura, pasar seni, kopi, dan jalan santai. Pilih rute klasik atau rute air terjun & monyet.",
+ options:[
+ {id:1,name:"Classic Ubud",vibe:"Sawah, budaya, jalan santai",img:IMG.ubud,dur:"07.30 – 18.30",
+  summary:"Tegallalang, Tirta Empul, babi guling Ibu Oka, Ubud Palace & Market, sunset walk di Campuhan Ridge.",
+  highlights:["Tegallalang Rice Terrace","Pura Tirta Empul","Ubud Market","Campuhan Ridge"],
+  transport:"Mobil + driver 10 jam. Dari Seminyak ke Ubud ±1–1,5 jam, jadi berangkat pagi.",
+  stops:[
+   {t:"07.30",h:"Sarapan & berangkat",d:"Bawa air minum, sunscreen, dan sepatu/sandal nyaman untuk tangga sawah.",q:HOTEL},
+   {t:"09.30",h:"Tegallalang Rice Terrace",d:"Sawah berundak khas Ubud. Jalan menyusuri jalur, foto, dan cari spot swing/cafe dengan view.",q:"Tegallalang Rice Terrace",tip:"Datang pagi biar masih sepi dan cahaya enak untuk foto."},
+   {t:"11.15",h:"Pura Tirta Empul",d:"Pura dengan kolam pemandian suci. Pakai kain/sarung yang disediakan. Boleh sekadar lihat, ikut melukat bila mau.",q:"Pura Tirta Empul Tampaksiring",tip:"Berpakaian sopan; ikuti aturan petugas pura."},
+   {t:"13.00",h:"Makan siang: Babi Guling Ibu Oka",d:"Warung legendaris babi guling di pusat Ubud. Datang sebelum jam makan siang puncak agar tidak antre panjang.",q:"Warung Babi Guling Ibu Oka Ubud",tip:"Kalau ada yang tidak makan babi, siapkan alternatif warung di sekitar Ubud."},
+   {t:"14.30",h:"Ubud Palace & Ubud Art Market",d:"Lihat Puri Saren Agung, lalu belanja kerajinan di pasar seni — wajib tawar-menawar.",q:"Puri Saren Agung Ubud"},
+   {t:"15.30",h:"Pasar Seni Ubud",d:"Cari oleh-oleh: tas anyaman, kain, aksesoris, lukisan.",q:"Pasar Seni Ubud"},
+   {t:"16.45",h:"Campuhan Ridge Walk",d:"Jalur jalan kaki santai di punggung bukit dengan pemandangan hijau, pas untuk sore.",q:"Campuhan Ridge Walk Ubud"},
+   {t:"18.30",h:"Balik ke hotel",d:"Perjalanan balik ke Seminyak; makan malam bisa di dekat hotel.",q:HOTEL}
+  ]},
+ {id:2,name:"Waterfall & monkey forest",vibe:"Lebih aktif & seru",img:IMG.brunch,dur:"08.00 – 18.00",
+  summary:"Tegenungan Waterfall, Sacred Monkey Forest, makan siang Naughty Nuri's, kopi di Bali Pulina.",
+  highlights:["Tegenungan Waterfall","Monkey Forest","Naughty Nuri's","Bali Pulina"],
+  transport:"Mobil + driver 10 jam. Tegenungan di jalur Ubud sehingga searah dari Seminyak.",
+  stops:[
+   {t:"08.00",h:"Sarapan & berangkat",d:"Siapkan baju ganti dan sandal anti-licin untuk air terjun.",q:HOTEL},
+   {t:"09.15",h:"Tegenungan Waterfall",d:"Air terjun yang mudah dijangkau dengan area berenang. Turun tangga lumayan banyak — siapkan tenaga untuk naik lagi.",q:"Tegenungan Waterfall",tip:"Barang berharga simpan di tas anti air; lantai licin."},
+   {t:"11.15",h:"Sacred Monkey Forest Sanctuary",d:"Hutan dengan ratusan monyet dan pura-pura kuno. Jangan bawa makanan terlihat dan jaga barang dari monyet.",q:"Sacred Monkey Forest Sanctuary Ubud",tip:"Jangan menatap atau menggoda monyet."},
+   {t:"13.00",h:"Makan siang di Naughty Nuri's Ubud",d:"Warung terkenal dengan iga bakar dan martini. Menu lain juga ada; bisa pilih sesuai selera grup.",q:"Naughty Nuri's Ubud"},
+   {t:"14.30",h:"Ubud Art Market",d:"Belanja oleh-oleh dan souvenir; siapkan uang tunai dan tawar-menawar.",q:"Pasar Seni Ubud"},
+   {t:"15.45",h:"Kopi & tur di Bali Pulina",d:"Agrowisata kopi dan teh dengan view sawah. Cicip aneka kopi dan teh khas Bali.",q:"Bali Pulina Agro Tourism"},
+   {t:"17.30",h:"Perjalanan pulang",d:"Siap-siap macet sore; waktu tempuh bisa lebih dari 1,5 jam.",q:HOTEL}
+  ]}
+ ]},
+{n:4,title:"Pool day, then party",area:"Canggu / Berawa",img:IMG.club,
+ intro:"Hari paling fleksibel. Pilih beach club + sunset di Tanah Lot, atau full day-to-night dengan opsi nightlife. Yang non-party bisa pulang lebih awal.",
+ options:[
+ {id:1,name:"Beach club & Tanah Lot",vibe:"Santai, ramah keluarga",img:IMG.club,dur:"09.30 – 21.00",
+  summary:"Brunch di Canggu, pool & beach club di FINNS, sunset di Tanah Lot, lalu dinner di Echo Beach.",
+  highlights:["Brunch Crate Cafe","FINNS Beach Club","Sunset Tanah Lot","Echo Beach"],
+  transport:"Mobil + driver (Hiace atau 2 mobil). Canggu biasanya macet sore — pakai driver supaya rute Tanah Lot lancar.",
+  stops:[
+   {t:"09.30",h:"Brunch di Crate Cafe Canggu",d:"Kafe populer dengan menu brunch. Datang lebih awal karena sering penuh di akhir pekan.",q:"Crate Cafe Canggu",tip:"Reservasi/antri dulu untuk 7 orang."},
+   {t:"11.30",h:"FINNS Beach Club",d:"Beach club dengan kolam, daybed, dan view laut. Cek minimum spend & tiket masuk sebelum datang.",q:"FINNS Beach Club Bali",tip:"Cek aturan masuk, usia, dan ketentuan anak di venue."},
+   {t:"15.30",h:"Perjalanan ke Tanah Lot",d:"Dari Berawa ±30–45 menit tergantung macet.",q:"Tanah Lot Temple Bali"},
+   {t:"16.30",h:"Tanah Lot Temple",d:"Pura di atas batu karang di laut — salah satu sunset terbaik di Bali. Jalan di area pura, foto, dan cari spot nonton sunset.",q:"Tanah Lot Temple Bali",tip:"Air pasang bisa menutup akses ke batu; ikuti arahan petugas."},
+   {t:"18.45",h:"Dinner di Echo Beach",d:"Area pantai di Canggu dengan banyak warung dan resto tepi pantai.",q:"Echo Beach Canggu"},
+   {t:"20.30",h:"Pulang ke hotel",d:"Yang masih mau lanjut bisa pindah ke Opsi 2 untuk nightlife.",q:HOTEL}
+  ]},
+ {id:2,name:"Day-to-night party",vibe:"21+ nightlife",img:IMG.night,dur:"10.00 – 02.00",
+  summary:"Brunch, Atlas Beach Club siang, sunset & dinner di Berawa, malam lanjut Vault atau Atlas Super Club.",
+  highlights:["Atlas Beach Club","Sunset Berawa","Vault Canggu","Atlas Super Club"],
+  transport:"Siang pakai mobil + driver; malam paling aman pakai Grab/Gojek atau driver standby. Jangan menyetir setelah minum.",
+  stops:[
+   {t:"10.00",h:"Late brunch di The Lawn Canggu",d:"Kafe santai tepi pantai untuk sarapan lambat sebelum ke beach club.",q:"The Lawn Canggu"},
+   {t:"12.00",h:"Atlas Beach Club",d:"Beach club besar dengan kolam, DJ, dan suasana ramai. Pesan daybed/meja lebih awal untuk grup 7 orang.",q:"Atlas Beach Club Bali",tip:"Cek ketentuan minimum spend & event siang hari."},
+   {t:"17.30",h:"Sunset & istirahat",d:"Duduk-duduk menikmati sunset sambil istirahat sebelum malam.",q:"Berawa Beach Canggu"},
+   {t:"19.30",h:"Dinner di area Berawa/Canggu",d:"Makan malam sebelum nightlife; pilih resto sesuai selera grup.",q:"Restoran Berawa Canggu"},
+   {t:"21.30",h:"Opsi A: Vault",d:"Opsi nightclub di area Canggu/Berawa. Cek event dan dress code.",q:"Vault Canggu Bali",tip:"21+, bawa identitas, cek aturan masuk."},
+   {t:"22.30",h:"Opsi B: Atlas Super Club",d:"Venue besar dengan nightlife; cek jadwal DJ dan tiket sebelum berangkat.",q:"Atlas Super Club Bali",tip:"Siapkan transport pulang. Non-party crew bisa pulang lebih awal."},
+   {t:"Kapan saja",h:"Family & non-party crew pulang",d:"Sepakati titik pisah & jam jemput agar semua aman. Pakai Grab/Gojek untuk pulang ke hotel.",q:HOTEL,move:true}
+  ]}
+ ]},
+{n:5,title:"Brunch & homebound",area:"One last Bali morning",img:IMG.brunch,
+ intro:"Agenda ringan buat oleh-oleh dan brunch. Jam berangkat ke bandara mengikuti jadwal pesawat pulang — selalu sisakan buffer.",
+ options:[
+ {id:1,name:"Oleh-oleh Kuta/Tuban",vibe:"Hemat waktu, dekat bandara",img:IMG.brunch,dur:"08.00 – ke bandara",
+  summary:"Sarapan, check-out, belanja oleh-oleh di Tuban/Kuta yang dekat bandara, lalu langsung ke bandara.",
+  highlights:["Krisna Oleh-oleh","Joger (opsional)","Dekat bandara"],
+  transport:"1 Hiace/van pre-book atau 2 GrabCar/GoCar ke bandara. Pesan lebih awal untuk hari pulang.",
+  stops:[
+   {t:"08.00",h:"Sarapan & packing",d:"Pastikan tidak ada barang tertinggal: charger, dokumen, kacamata.",q:HOTEL},
+   {t:"10.00",h:"Check-out hotel",d:"Titip koper di mobil atau lobi jika flight masih sore.",q:HOTEL},
+   {t:"10.45",h:"Krisna Oleh-oleh (Tuban)",d:"Pusat oleh-oleh khas Bali: kaos, makanan, pie susu, kopi, dan lainnya.",q:"Krisna Oleh Oleh Khas Bali Tuban"},
+   {t:"12.00",h:"Makan siang terakhir",d:"Cari resto di area Kuta/Tuban yang dekat bandara.",q:"Restoran Kuta Bali dekat bandara"},
+   {t:"13.00",h:"Opsional: Joger Bali",d:"Toko kaos dan souvenir dengan kata-kata nyeleneh. Kalau flight sore, bisa disambung.",q:"Joger Bali Kuta"},
+   {t:"—",h:"Menuju bandara",d:"Berangkat minimal 3 jam sebelum jadwal flight (macet dan antrean check-in).",q:AIRPORT,move:true,tip:"Isi jam keberangkatan di sini setelah tiket pulang fix."}
+  ]},
+ {id:2,name:"Sanur slow morning",vibe:"Santai & scenic",img:IMG.coast,dur:"07.00 – ke bandara",
+  summary:"Check-out pagi, jalan di Pantai Sanur, sarapan Mak Beng, oleh-oleh Krisna Sanur, lalu ke bandara.",
+  highlights:["Pantai Sanur","Warung Mak Beng","Krisna Sanur"],
+  transport:"Mobil + driver untuk rute Seminyak → Sanur → bandara. Sanur ±25 menit dari bandara.",
+  stops:[
+   {t:"07.00",h:"Sarapan & check-out",d:"Letakkan koper di mobil agar langsung jalan dari Sanur ke bandara.",q:HOTEL},
+   {t:"08.30",h:"Jalan pagi di Pantai Sanur",d:"Pantai tenang dengan jalur pejalan kaki, kafe, dan air dangkal. Pas untuk foto terakhir.",q:"Pantai Sanur Bali"},
+   {t:"10.00",h:"Makan di Warung Mak Beng",d:"Warung legendaris dengan menu ikan goreng dan sup ikan. Jam buka bisa berubah — cek dulu.",q:"Warung Mak Beng Sanur",tip:"Menu terbatas dan bisa antre; cek kapasitas untuk 7 orang."},
+   {t:"11.15",h:"Krisna Oleh-oleh Sanur",d:"Belanja oleh-oleh terakhir dengan waktu tersisa.",q:"Krisna Oleh Oleh Sanur Bali"},
+   {t:"12.30",h:"Menuju bandara",d:"Sesuaikan dengan jam flight pulang; sisakan buffer macet.",q:AIRPORT,move:true,tip:"Isi jam keberangkatan di sini setelah tiket pulang fix."}
+  ]}
+ ]}
+];
+
+/* transport providers (harga indikatif dari hasil pencarian, bukan penawaran resmi) */
+const TRANSPORT=[
+ {badge:"REKOMENDASI GRUP 7 ORANG",rec:true,name:"Mobil + driver (Hiace/van atau 2 mobil)",price:"± Rp1,5 jt / 10 jam (minivan)",
+  desc:"Paling praktis untuk 7 orang + koper. 1 Innova tidak cukup untuk 7 orang bawa bagasi, jadi pilih Hiace/van (±10 seat) atau 2 mobil (mis. Innova + Avanza). Harga bervariasi sesuai musim dan area; overtime umumnya dihitung per jam.",
+  links:[["KKday – charter + driver","https://www.kkday.com/en-my/product/536710"],["Traveloka – Innova + driver","https://www.traveloka.com/en-en/activities/indonesia/product/4674690068575"],["tiket.com – sewa mobil Bali","https://www.tiket.com/sewa-mobil/daerah/bali"],["Vendor lokal (WA)","https://wa.me/6281803893550"]]},
+ {badge:"BANDARA",name:"Transfer bandara pre-book",price:"mulai ±Rp300 rb+ / mobil",
+  desc:"Driver menjemput dengan papan nama di bandara. Cocok kalau tiba dengan banyak koper. Konfirmasi titik jemput, nomor kendaraan, dan harga sebelum berangkat.",
+  links:[["Klook – airport transfer","https://www.klook.com/en-MY/activity/794-airport-transfers-bali"],["Traveloka – transfer bandara","https://traveloka.com/en-id/airport-transfer/to/bali"],["Blacklane","https://www.blacklane.com/en/airport-transfer-bali"]]},
+ {badge:"APLIKASI",name:"Grab / Gojek (ojol mobil)",price:"± Rp100–250 rb bandara → Seminyak/Kuta",
+  desc:"Tarif terlihat di aplikasi dan bisa langsung dipesan. Untuk 7 orang perlu pesan 2 mobil sekaligus. Di bandara ada lounge/titik jemput khusus; ikuti papan petunjuk resmi.",
+  links:[["Grab – titik jemput DPS","https://grab.com/global/airport-rides/i-gusti-ngurah-rai-international-airport"],["Grab","https://www.grab.com/id/"],["Gojek","https://www.gojek.com/"]]},
+ {badge:"TAKSI",name:"Taksi resmi (Bluebird / koperasi bandara)",price:"argo / tarif counter",
+  desc:"Taksi resmi bandara dioperasikan koperasi di counter kedatangan. Bluebird juga tersedia lewat aplikasi di Bali. Pastikan argo nyala atau tarif disepakati sebelum jalan.",
+  links:[["Bluebird","https://www.bluebirdgroup.com/"],["Panduan transfer bandara (Wego)","https://blog.wego.com/bali-airport-transfer/"]]},
+ {badge:"TIDAK DISARANKAN UNTUK GRUP",name:"Sewa motor",price:"± Rp60–150 rb / hari",
+  desc:"Murah dan fleksibel, tapi butuh SIM C + International Driving Permit (IDP) dan lalu lintas Bali cukup padat. Kurang cocok untuk grup campur keluarga & kantor, apalagi bawa koper.",
+  links:[["Klook – sewa motor","https://www.klook.com/activity/24991-bali-scooter-rental"],["Panduan sewa motor (bali.com)","https://bali.com/bali/travel-guide/transportation-guide/renting-scooter-motorbike/"]]},
+ {badge:"OPSI SELF-DRIVE",name:"Sewa mobil lepas kunci",price:"± Rp250–600 rb / hari",
+  desc:"Lebih murah, tapi harus ada yang siap menyetir di lalu lintas Bali (setir kanan, jalan sempit, macet). Parkir di beach club/objek wisata juga bisa terbatas.",
+  links:[["tiket.com – sewa mobil Bali","https://www.tiket.com/sewa-mobil/daerah/bali"]]}
+];
+
+const PICKUPS=[
+ ["Grab Lounge – Bandara Ngurah Rai","Grab Lounge Bandara Ngurah Rai Bali"],
+ ["Bandara Ngurah Rai (DPS)",AIRPORT],
+ ["Area hotel (Seminyak)",HOTEL]
+];
+
+/* ============ RENDER ============ */
+const $app=document.getElementById("app");
+const tag=a=>a.map(x=>`<span class="tag">${esc(x)}</span>`).join("");
+const dayOf=n=>DAYS.find(d=>d.n===n);
+
+function home(){
+  $app.innerHTML=`
+  <header class="hero"><div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">A little escape • Bali • 5 days 4 nights</div>
+      <h1>BALI,<br>HERE WE<br>COME.</h1>
+      <p>Tujuh orang, satu pulau, banyak cerita. Tiap hari ada dua pilihan rute — klik, pilih yang paling cocok, dan lihat jadwal detail plus link Google Maps tiap lokasi.</p>
+      <div class="pills"><span class="pill">✈ Jakarta → Bali · 12.00</span><span class="pill">7 people</span><span class="pill">Family + office crew</span></div>
+      <a class="cta" href="#/day/1">Mulai pilih rute →</a>
+    </div>
+    <div class="heroimg"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=700&q=85" alt="Bali coastline"></div>
+  </div></header>
+  <div class="wrap"><div class="stats">
+    <div class="stat"><b>05</b><span>DAYS / 4 NIGHTS</span></div><div class="stat"><b>07</b><span>TRAVEL BUDDIES</span></div><div class="stat"><b>10</b><span>OPSI RUTE (2 / HARI)</span></div><div class="stat"><b>∞</b><span>PHOTO MOMENTS</span></div>
+  </div></div>
+  <section><div class="wrap">
+    <div class="section-top"><div><div class="kicker">The route / day by day</div><h2>Five days.<br>Pick your mood.</h2></div><p class="lead">Base menginap disarankan di Seminyak agar akses bandara, Canggu, Kuta, dan Ubud relatif praktis. Waktu tempuh sangat tergantung traffic. Klik opsi untuk melihat jadwal detail.</p></div>
+    <div class="days">
+    ${DAYS.map(d=>`
+      <article class="day">
+        <a class="photo" href="#/day/${d.n}"><img src="${d.img}" alt="${esc(d.title)}" loading="lazy"><span class="daynum">DAY 0${d.n}</span><span class="photo-label">${esc(d.area)}</span></a>
+        <div class="daybody">
+          <h3>${esc(d.title)}</h3>
+          <p>${esc(d.intro)}</p>
+          <div class="optchips">
+          ${d.options.map(o=>`<a class="optchip" href="#/day/${d.n}/${o.id}"><i>${o.id}</i><span><b>${esc(o.name)}</b><small>${esc(o.vibe)} · ${esc(o.dur)}</small></span><em>→</em></a>`).join("")}
+          </div>
+        </div>
+      </article>`).join("")}
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:18px">*Jam tiba hari pertama hanya estimasi; sesuaikan dengan tiket. Bali memakai WITA (+1 jam dari Jakarta).</p>
+  </div></section>
+  <section style="background:#e9e5d9"><div class="wrap">
+    <div class="section-top"><div><div class="kicker">Getting around</div><h2>Transport,<br>sudah dipetakan.</h2></div><p class="lead">Untuk 7 orang, mobil + driver adalah pilihan paling praktis. Lihat perbandingan Hiace, ojol, taksi, sampai sewa motor lengkap dengan link pesan.</p></div>
+    <a class="btn solid" href="#/transport">Lihat opsi transport →</a>
+  </div></section>
+  ${budgetSection()}`;
+}
+
+function budgetSection(){
+  return `<section class="budget" id="budget"><div class="wrap"><div class="section-top"><div><div class="kicker">Money talk / rough estimate</div><h2>Budget, without<br>the guesswork.</h2></div><p class="lead">Estimasi kasar per orang untuk 5H4M. Harga aktual bergantung tanggal, tiket pesawat, tipe kamar, pilihan makan, dan intensitas nightlife.</p></div>
+  <div class="budgetgrid">
+   <div class="budgetcard"><div class="kicker">01 / Core</div><h3>Trip essentials</h3><div class="price">Rp3,5–6,7 jt</div><p>Pesawat PP, penginapan 4 malam, dan transport lokal (mobil + driver dibagi 7 orang). Contoh: 3 hari full charter minivan ± Rp4,5 jt ÷ 7 ≈ Rp650 rb/orang, belum termasuk transfer bandara.</p></div>
+   <div class="budgetcard"><div class="kicker">02 / Experience</div><h3>Food & activities</h3><div class="price">Rp2,2–5,2 jt+</div><p>Makan, tiket atraksi, beach club, dan nightlife. Bisa lebih tinggi jika pilih daybed atau event premium.</p></div>
+   <div class="budgetcard total"><div class="kicker" style="color:#c9e8dc">03 / Group estimate</div><h3>All-in rough range</h3><div class="price">Rp5,7–11,9 jt+</div><p>Per orang. Untuk 7 orang: sekitar Rp39,9–83,3 juta+, belum termasuk belanja pribadi dan upgrade.</p></div>
+  </div></div></section>`;
+}
+
+function budgetPage(){
+  $app.innerHTML=`<div class="wrap"><div class="pagehead"><div class="crumbs"><a href="#/">Home</a> / Budget</div></div></div>${budgetSection()}`;
+}
+
+function dayPage(n){
+  const d=dayOf(n);if(!d)return notFound();
+  const prev=dayOf(n-1),next=dayOf(n+1);
+  $app.innerHTML=`<div class="wrap">
+   <div class="pagehead">
+    <div class="crumbs"><a href="#/">Home</a> / <span>Day ${n}</span></div>
+    <div class="kicker" style="margin-top:20px">DAY 0${n} · ${esc(d.area)}</div>
+    <h1>${esc(d.title)}</h1><p class="lead">${esc(d.intro)}</p>
+   </div>
+   <div class="banner"><img src="${d.img}" alt="${esc(d.title)}"><span>Pilih salah satu opsi di bawah</span></div>
+   <div class="optgrid">
+   ${d.options.map(o=>`
+    <article class="optcard">
+     <a class="photo" href="#/day/${n}/${o.id}"><img src="${o.img}" alt="${esc(o.name)}" loading="lazy"><span class="daynum">OPSI ${o.id}</span><span class="photo-label">${esc(o.vibe)}</span></a>
+     <div class="daybody">
+      <h3>${esc(o.name)}</h3>
+      <p>${esc(o.summary)}</p>
+      <div class="tags">${tag(o.highlights)}</div>
+      <ul><li>${esc(o.dur)}</li><li>${esc(o.transport)}</li></ul>
+      <a class="btn solid" style="align-self:flex-start;margin-top:auto" href="#/day/${n}/${o.id}">Pilih opsi ${o.id} →</a>
+     </div>
+    </article>`).join("")}
+   </div>
+   <div class="pager">
+    ${prev?`<a class="btn" href="#/day/${prev.n}">← Day ${prev.n}: ${esc(prev.title)}</a>`:`<span></span>`}
+    ${next?`<a class="btn" href="#/day/${next.n}">Day ${next.n}: ${esc(next.title)} →</a>`:`<a class="btn" href="#/transport">Lihat transport →</a>`}
+   </div>
+  </div>`;
+}
+
+function optionPage(n,m){
+  const d=dayOf(n);const o=d&&d.options.find(x=>x.id===m);
+  if(!o)return notFound();
+  const other=d.options.find(x=>x.id!==m);
+  const prev=dayOf(n-1),next=dayOf(n+1);
+  const routeStops=o.stops.map(s=>s.q).filter(Boolean);
+  $app.innerHTML=`<div class="wrap">
+   <div class="pagehead">
+    <div class="crumbs"><a href="#/">Home</a> / <a href="#/day/${n}">Day ${n}</a> / <span>Opsi ${m}</span></div>
+    <div class="kicker" style="margin-top:20px">DAY 0${n} · OPSI ${m} · ${esc(o.vibe)}</div>
+    <h1>${esc(o.name)}</h1><p class="lead">${esc(o.summary)}</p>
+   </div>
+   <div class="banner"><img src="${o.img}" alt="${esc(o.name)}"><span>${esc(d.area)}</span></div>
+   <div class="metarow">
+    <div class="meta"><small>Durasi</small><b>${esc(o.dur)}</b></div>
+    <div class="meta"><small>Highlight</small><b>${esc(o.highlights.join(" · "))}</b></div>
+    <div class="meta"><small>Transport hari ini</small><b>${esc(o.transport)}</b></div>
+   </div>
+   <div class="actions">
+    <a class="btn solid" target="_blank" rel="noopener" href="${dirs(routeStops)}">🗺 Buka rute hari ini di Google Maps</a>
+    <a class="btn" href="#/transport">🚗 Opsi transport & link pesan</a>
+   </div>
+   <div class="tl">
+   ${o.stops.map(s=>`
+    <div class="stop">
+     <div class="tm">${esc(s.t)}</div><div class="rail"></div>
+     <div class="card${s.move?" move":""}">
+      <h4>${esc(s.h)}</h4>
+      <p>${esc(s.d)}</p>
+      ${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
+      ${s.q?`<a class="btn map" target="_blank" rel="noopener" href="${maps(s.q)}">📍 Buka di Google Maps</a>`:""}
+     </div>
+    </div>`).join("")}
+   </div>
+   ${n===1?`<div class="note"><b>Titik jemput di bandara:</b> ikuti papan resmi ke Grab/Gojek lounge atau counter taksi resmi. Hindari tawaran dari driver tak resmi di terminal. ${PICKUPS.map(p=>`<a style="color:#fff" target="_blank" rel="noopener" href="${maps(p[1])}">${esc(p[0])}</a>`).join(" · ")}</div>`:""}
+   ${n===4&&m===2?`<div class="note"><b>Heads-up nightlife:</b> cek event, batas usia, dress code, tiket, minimum spend, dan jam operasional langsung ke venue. Siapkan transport pulang; jangan menyetir setelah minum.</div>`:""}
+   <div class="switch">
+    <div><b>Mau opsi lain?</b><small>Day ${n} punya Opsi ${other.id}: ${esc(other.name)}</small></div>
+    <a class="btn solid" href="#/day/${n}/${other.id}">Lihat Opsi ${other.id} →</a>
+   </div>
+   <div class="pager">
+    ${prev?`<a class="btn" href="#/day/${prev.n}">← Day ${prev.n}</a>`:`<a class="btn" href="#/day/${n}">← Semua opsi Day ${n}</a>`}
+    ${next?`<a class="btn" href="#/day/${next.n}">Day ${next.n}: ${esc(next.title)} →</a>`:`<a class="btn" href="#/transport">Lihat transport →</a>`}
+   </div>
+  </div>`;
+}
+
+function transportPage(){
+  $app.innerHTML=`<div class="wrap">
+   <div class="pagehead">
+    <div class="crumbs"><a href="#/">Home</a> / Transport</div>
+    <div class="kicker" style="margin-top:20px">GETTING AROUND</div>
+    <h1>Transport di Bali</h1>
+    <p class="lead">Bali luas dan macet, jadi transport adalah bagian paling penting. Untuk 7 orang, kombinasi terbaik: transfer bandara pre-book + mobil/van dengan driver untuk hari eksplor, dan Grab/Gojek untuk jarak pendek.</p>
+   </div>
+   <div class="note"><b>Catatan harga:</b> angka di bawah indikatif dari hasil pencarian (platform & vendor berbeda-beda, bisa berubah musim liburan). Bandingkan beberapa penyedia, minta konfirmasi tertulis tentang jam, area layanan, bahan bakar, dan biaya overtime.</div>
+   <div class="tgrid">
+   ${TRANSPORT.map(t=>`
+    <div class="tcard${t.rec?" rec":""}">
+     <span class="badge" ${t.rec?"":'style="background:#6d7b75"'}>${esc(t.badge)}</span>
+     <h3>${esc(t.name)}</h3>
+     <div class="price">${esc(t.price)}</div>
+     <p>${esc(t.desc)}</p>
+     <div class="links">${t.links.map(l=>`<a class="btn" target="_blank" rel="noopener" href="${l[1]}">${esc(l[0])} ↗</a>`).join("")}</div>
+    </div>`).join("")}
+   </div>
+   <h3 class="h3s">Saran per hari</h3>
+   <div class="tablewrap"><table class="cmp">
+    <tr><th>Hari</th><th>Kebutuhan</th><th>Saran</th></tr>
+    <tr><td>Day 1</td><td>Bandara → hotel, lalu area dekat</td><td>Transfer pre-book (van) atau 2 GrabCar/GoCar; jalan kaki/ojol pendek di Seminyak</td></tr>
+    <tr><td>Day 2</td><td>Selatan Bali, banyak titik, jarak jauh</td><td>Mobil/van + driver 10–12 jam</td></tr>
+    <tr><td>Day 3</td><td>Ubud (±1–1,5 jam sekali jalan)</td><td>Mobil/van + driver 10 jam</td></tr>
+    <tr><td>Day 4</td><td>Canggu / Tanah Lot (macet sore); nightlife malam</td><td>Siang: mobil + driver. Malam: Grab/Gojek, jangan menyetir setelah minum</td></tr>
+    <tr><td>Day 5</td><td>Check-out → bandara</td><td>Van/2 GrabCar dipesan lebih awal; buffer waktu cukup</td></tr>
+   </table></div>
+   <h3 class="h3s">Titik penting di Google Maps</h3>
+   <div class="actions">${PICKUPS.map(p=>`<a class="btn map" target="_blank" rel="noopener" href="${maps(p[1])}">📍 ${esc(p[0])}</a>`).join("")}</div>
+   <div class="pager"><a class="btn" href="#/day/1">← Kembali ke itinerary</a><a class="btn" href="#/budget">Lihat budget →</a></div>
+  </div>`;
+}
+
+function notFound(){
+  $app.innerHTML=`<div class="wrap"><div class="pagehead"><h1>Halaman tidak ditemukan</h1><p class="lead">Coba kembali ke <a href="#/" style="color:var(--teal)">Home</a>.</p></div></div>`;
+}
+
+/* ============ ROUTER ============ */
+function router(){
+  const p=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  const r=p[0]||"home";
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  if(r==="home")home();
+  else if(r==="day"&&p[1]&&p[2])optionPage(+p[1],+p[2]);
+  else if(r==="day"&&p[1])dayPage(+p[1]);
+  else if(r==="day")dayPage(1);
+  else if(r==="transport")transportPage();
+  else if(r==="budget")budgetPage();
+  else notFound();
+  window.scrollTo(0,0);
+  if(window.afterRender)afterRender();
+}
+window.addEventListener("hashchange",router);
+router();
+</script>
+<script>
+/* ============ FX / ANIMASI ============ */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const root=document.documentElement;
+  const COLORS=["#ef8b69","#2b7770","#b9d9ca","#f4c46b","#7fc4b4"];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+  /* scroll progress */
+  const prog=document.createElement("div");prog.id="prog";document.body.appendChild(prog);
+  addEventListener("scroll",()=>{
+    const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;
+    prog.style.width=(m>0?(h.scrollTop/m)*100:0)+"%";
+  },{passive:true});
+
+  /* click burst (jalan di mouse & touch) */
+  if(!reduce){
+    addEventListener("pointerdown",e=>{
+      const r=document.createElement("div");r.className="ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";
+      document.body.appendChild(r);setTimeout(()=>r.remove(),700);
+      for(let i=0;i<12;i++){
+        const p=document.createElement("div");p.className="burst";
+        p.style.left=e.clientX+"px";p.style.top=e.clientY+"px";
+        const s=rnd(5,11);p.style.width=p.style.height=s+"px";p.style.background=pick(COLORS);
+        if(i%3===0){p.style.borderRadius="2px"}
+        document.body.appendChild(p);
+        const a=(Math.PI*2*i)/12+rnd(-.3,.3),d=rnd(38,90);
+        p.animate([{transform:"translate(0,0) scale(1) rotate(0)",opacity:1},
+                   {transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.1) rotate(${rnd(-240,240)}deg)`,opacity:0}],
+                  {duration:rnd(550,850),easing:"cubic-bezier(.15,.8,.3,1)"}).onfinish=()=>p.remove();
+      }
+    },{passive:true});
+  }
+
+  /* cursor custom + trail + tilt + magnetic (desktop saja) */
+  if(fine&&!reduce){
+    root.classList.add("fx");
+    const dot=document.createElement("div"),ring=document.createElement("div");
+    dot.className="cur-dot";ring.className="cur-ring";document.body.append(ring,dot);
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,lastX=mx,lastY=my,moved=false;
+    const GLYPH=["✦","✧","•","🌴","🌊","☀️","🐚"];
+    addEventListener("mousemove",e=>{
+      mx=e.clientX;my=e.clientY;
+      if(!moved){moved=true;root.classList.add("moved");rx=mx;ry=my}
+      dot.style.transform=`translate(${mx}px,${my}px)`;
+      /* trail */
+      const dx=mx-lastX,dy=my-lastY;
+      if(dx*dx+dy*dy>420){
+        lastX=mx;lastY=my;
+        const s=document.createElement("span");s.className="spark";
+        s.textContent=pick(GLYPH);s.style.left=mx+"px";s.style.top=my+"px";
+        s.style.color=pick(COLORS);s.style.fontSize=rnd(10,17)+"px";
+        s.style.setProperty("--dx",rnd(-26,26)+"px");s.style.setProperty("--dy",rnd(14,44)+"px");s.style.setProperty("--rot",rnd(-90,90)+"deg");
+        document.body.appendChild(s);s.addEventListener("animationend",()=>s.remove());
+      }
+      /* hover state */
+      const hv=e.target.closest&&e.target.closest("a,button,.btn,.optchip,.tilt");
+      ring.classList.toggle("hov",!!hv);dot.classList.toggle("hov",!!hv);
+
+      /* tilt */
+      const t=e.target.closest&&e.target.closest(".tilt");
+      if(t){
+        const b=t.getBoundingClientRect();
+        const px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;
+        t.classList.remove("leave");
+        t.style.setProperty("--ry",(px*9)+"deg");t.style.setProperty("--rx",(-py*9)+"deg");
+      }
+      /* magnetic */
+      const m=e.target.closest&&e.target.closest(".btn,.cta,.optchip");
+      if(m){
+        const b=m.getBoundingClientRect();
+        m.style.setProperty("--mx",((e.clientX-(b.left+b.width/2))*.18)+"px");
+        m.style.setProperty("--my",((e.clientY-(b.top+b.height/2))*.28)+"px");
+      }
+      /* hero parallax */
+      const hi=document.querySelector(".heroimg");
+      if(hi){hi.style.setProperty("--px",((mx/innerWidth-.5)*-26)+"px");hi.style.setProperty("--py",((my/innerHeight-.5)*-20)+"px")}
+    },{passive:true});
+    document.addEventListener("mouseout",e=>{
+      const t=e.target.closest&&e.target.closest(".tilt");
+      if(t&&!t.contains(e.relatedTarget)){t.classList.add("leave");t.style.setProperty("--rx","0deg");t.style.setProperty("--ry","0deg")}
+      const m=e.target.closest&&e.target.closest(".btn,.cta,.optchip");
+      if(m&&!m.contains(e.relatedTarget)){m.style.setProperty("--mx","0px");m.style.setProperty("--my","0px")}
+    });
+    addEventListener("mousedown",()=>ring.classList.add("down"));
+    addEventListener("mouseup",()=>ring.classList.remove("down"));
+    document.addEventListener("mouseleave",()=>{root.classList.remove("moved")});
+    document.addEventListener("mouseenter",()=>{if(moved)root.classList.add("moved")});
+    (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+  }
+
+  /* reveal + tilt class + count-up + hero decor, dipanggil tiap ganti halaman */
+  let io=null;
+  window.afterRender=function(){
+    const app=document.getElementById("app");
+    /* tilt class */
+    if(fine&&!reduce)app.querySelectorAll(".day,.optcard,.tcard,.budgetcard").forEach(el=>el.classList.add("tilt"));
+    /* hero decor */
+    const hero=app.querySelector(".hero");
+    if(hero&&!reduce){
+      for(let i=0;i<14;i++){
+        const b=document.createElement("span");b.className="bub";
+        const s=rnd(8,34);b.style.cssText=`left:${rnd(2,98)}%;width:${s}px;height:${s}px;animation-duration:${rnd(9,18)}s;animation-delay:${rnd(0,10)}s;--sw:${rnd(-40,40)}px`;
+        hero.appendChild(b);
+      }
+      const w=document.createElement("div");w.className="wave";
+      const path='<svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 35 Q150 0 300 35 T600 35 T900 35 T1200 35 V70 H0Z" fill="#f6f3eb"/></svg>';
+      w.innerHTML=path+path;hero.appendChild(w);
+    }
+    /* reveal */
+    if(io)io.disconnect();
+    if(reduce||!("IntersectionObserver" in window)){app.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));}
+    else{
+      io=new IntersectionObserver(es=>es.forEach(e=>{
+        if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.dataset.count)countUp(e.target)}
+      }),{threshold:.1,rootMargin:"0px 0px -40px 0px"});
+      const sel=".stat,.day,.optcard,.stop,.tcard,.budgetcard,.meta,.switch,.note,.banner,.section-top,.pagehead>*,.tablewrap,.actions,.pager,.h3s";
+      const groups=new Map();
+      app.querySelectorAll(sel).forEach(el=>{
+        const k=el.parentElement;const n=(groups.get(k)||0);groups.set(k,n+1);
+        el.classList.add("rv");el.style.setProperty("--d",Math.min(n,6)*0.08+"s");
+        io.observe(el);
+      });
+    }
+    /* count up */
+    app.querySelectorAll(".stat b").forEach(b=>{
+      const v=b.textContent.trim();
+      if(/^\d+$/.test(v)){b.dataset.final=v;b.dataset.count="1";b.closest(".stat").dataset.count="1";b.textContent="00"}
+    });
+  };
+  function countUp(stat){
+    const b=stat.querySelector("b");if(!b||!b.dataset.final)return;
+    const end=+b.dataset.final,pad=b.dataset.final.length,t0=performance.now(),dur=1100;
+    (function step(t){
+      const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+      b.textContent=String(Math.round(end*e)).padStart(pad,"0");
+      if(p<1)requestAnimationFrame(step);
+    })(t0);
+  }
+  afterRender();
+})();
 </script>
 </body></html>
