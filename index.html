@@ -264,6 +264,21 @@ html.fx.moved .cur-dot,html.fx.moved .cur-ring{opacity:1}
 .optchip.more{background:#eef4f0;border-style:dashed}
 .optchip.more small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:760px){.fl-row{grid-template-columns:1fr;gap:12px}.fl-row>div:last-child{text-align:left}.fl-line{display:none}.fl-row b{font-size:32px}}
+/* ===== v4: opsi lain + preview ===== */
+button.btn{font-family:inherit;cursor:pointer}
+.brow{display:flex;gap:8px;flex-wrap:wrap}
+.btn.alt-t{border-color:var(--coral);color:#a8481f;background:#fff6ee;padding:7px 12px;font-size:11px}
+.btn.alt-t:hover,.btn.alt-t[aria-expanded=true]{background:var(--coral);color:#2b1308;border-color:var(--coral)}
+.pvbox:empty{display:none}.pvbox{margin-top:10px}
+.pvbox iframe{width:100%;height:240px;border:0;border-radius:12px;background:#e9e5d9;display:block}
+.altpanel{margin-top:12px;border-top:1px dashed #cfdcd2;padding-top:12px;display:grid;gap:14px}
+.altpanel[hidden]{display:none}
+.altgrp h5{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.alts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.alt{background:#f6f3eb;border-radius:12px;padding:11px 13px}
+.alt b{font-size:13px}.alt small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin:2px 0 8px}
+@media(max-width:760px){.alts{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -309,7 +324,7 @@ const HOTEL_NAME="Ananta Legian Hotel (Legian)";
 const AIRPORT_ARR="Terminal Domestik Bandara Ngurah Rai Bali";
 const AIRPORT="Bandara Internasional I Gusti Ngurah Rai";
 const CAT={chill:"Santai",alam:"Alam",party:"Party",beach:"Beach club",budaya:"Budaya & kuliner",adv:"Adventure",fam:"Keluarga"};
-const S=(t,h,d,q,tip,move)=>({t,h,d,q,tip,move});
+const S=(t,h,d,q,tip,move,grp)=>({t,h,d,q,tip,move,grp});
 const O=(id,name,cat,vibe,img,dur,summary,highlights,c,b,stops,x)=>Object.assign({id,name,cat,vibe,img,dur,summary,highlights,car:c,bike:b,stops},x||{});
 /* b = [rating 2/1/0, teks]  → 2 = cocok, 1 = bisa tapi capek, 0 = tidak disarankan */
 
@@ -517,7 +532,7 @@ const DAYS=[
  ]},
 
 {n:4,date:"Minggu, 13 Des",title:"Beach club day & last night",area:"Canggu / Seminyak / Legian",img:IMG.club,
- intro:"Hari terakhir & malam terakhir. Karena pulang Senin jam 07.00 (keluar hotel sekitar 04.15), usahakan sudah di hotel sebelum tengah malam. Oleh-oleh juga harus kelar hari ini karena tidak ada Day 5. Ada opsi FINNS dan beach club lain yang mirip.",
+ intro:"Hari terakhir & malam terakhir. Karena pulang Senin jam 07.00 (keluar hotel sekitar 04.15), usahakan sudah di hotel sebelum tengah malam. Oleh-oleh juga harus kelar hari ini karena tidak ada Day 5. Ada opsi FINNS dan beach club, plus opsi jalan-jalan santai (tanpa club) yang bebas batas usia.",
  options:[
  O(1,"FINNS Beach Club day","beach","FINNS day (fav!)",IMG.club,"09.30 – 22.00","Brunch di Canggu, seharian di FINNS Beach Club, sunset, dinner Berawa, pulang malam.",["FINNS Beach Club","Brunch Canggu","Sunset Berawa"],
   "Mobil + driver (van atau 2 mobil). Legian → Berawa ±30–45 menit; sore macet.",
@@ -571,16 +586,19 @@ const DAYS=[
    S("19.00","Dinner di Echo Beach","","Echo Beach Canggu"),
    S("21.00","Balik hotel & packing","",HOTEL,null,true)
   ],{curfew:"Balik hotel sebelum 22.00"}),
- O(6,"Legian–Seminyak night out","party","Party malam terakhir",IMG.night,"17.00 – 01.00","Sunset, dinner, lalu Sky Garden dan La Favela. Malam terakhir, tapi hari berikutnya pulang pagi.",["Sky Garden","La Favela","Nightlife"],
-  "Pakai Grab mobil untuk berangkat dan pulang; jangan menyetir setelah minum.",
-  [0,"Tidak disarankan: malam + minum + motor, apalagi besok penerbangan pagi."],
+ O(6,"Jalan-jalan Seminyak & Petitenget","chill","Jalan santai, bebas usia",IMG.brunch,"10.00 – 21.30","Brunch, Pura & Pantai Petitenget, belanja butik, dessert di Eat Street, sunset santai, lalu dinner. Tanpa club, aman untuk semua.",["Pura Petitenget","Seminyak Square","Eat Street","Sunset Petitenget"],
+  "Hotel → Seminyak 10–20 menit. 2 GrabCar atau 1 van; antar titik dekat, banyak yang bisa jalan kaki.",
+  [2,"Titik-titiknya dekat dan datar; motor/GoRide cocok. Malam pulang pakai Grab."],
   [
-   S("17.00","Sunset di Legian/Seminyak","","Pantai Legian Bali"),
-   S("19.00","Dinner","","Jalan Kayu Aya Seminyak"),
-   S("21.30","Sky Garden Bali","Klub multi-lantai di Legian. 21+; cek event, dress code, harga.","Sky Garden Bali Legian"),
-   S("23.15","La Favela","Bar/club di Seminyak; pindah kalau masih semangat.","La Favela Bali"),
-   S("00.45","Pulang ke hotel & packing","Pastikan koper sudah beres sebelum keluar.",HOTEL,"Alarm bangun 03.45.",true)
-  ],{curfew:"Pulang paling lambat 01.00",warn:"Flight Senin 07.00 → keluar hotel ±04.15. Paling aman: packing selesai sebelum keluar dan pulang paling lambat 01.00. Pastikan Grab sudah dipesan (Advance Booking) untuk dini hari."}),
+   S("10.00","Brunch di Sisterfields Seminyak","Brunch populer; datang awal, reservasi untuk 7 orang.","Sisterfields Seminyak"),
+   S("11.30","Pura & Pantai Petitenget","Pura laut yang tenang, lanjut jalan di pantai. Pakai kain/sarung.","Pura Petitenget Seminyak"),
+   S("13.00","Makan siang di Made's Warung","Warung legendaris, menu Indonesia lengkap.","Made's Warung Seminyak"),
+   S("14.30","Jalan & belanja di Seminyak Square","Butik, kafe, galeri. Cocok kalau hujan.","Seminyak Square"),
+   S("16.30","Dessert & kopi di Eat Street","Jalan Kayu Aya penuh kafe dan toko es krim.","Jalan Kayu Aya Seminyak"),
+   S("17.45","Sunset di Pantai Petitenget","Duduk santai di pantai sambil nunggu matahari tenggelam.","Pantai Petitenget Seminyak"),
+   S("19.30","Dinner di Naughty Nuri's Seminyak","Iga bakar andalan. Pilih resto lain kalau antre.","Naughty Nuri's Seminyak"),
+   S("21.30","Balik hotel & packing","Packing malam ini; berangkat ke bandara 04.15.",HOTEL,"Target tidur sebelum 00.00.",true)
+  ],{curfew:"Balik hotel sebelum 22.30"}),
  O(7,"Oleh-oleh, spa & santai","chill","Last-day chill",IMG.brunch,"10.00 – 21.30","Karena tidak ada Day 5: belanja oleh-oleh di Tuban/Kuta, pijat, sunset terakhir, dan dinner perpisahan.",["Krisna Oleh-oleh","Joger","Spa","Dinner perpisahan"],
   "Mobil/van atau 2 GrabCar; jarak antar titik dekat (Kuta–Tuban–Legian).",
   [2,"Jarak sangat dekat, tapi barang belanjaan banyak; motor cocok kalau belanja sedikit, kalau banyak pakai mobil."],
@@ -592,7 +610,20 @@ const DAYS=[
    S("17.45","Sunset terakhir di Pantai Legian","","Pantai Legian Bali"),
    S("19.30","Dinner perpisahan","Pilih resto favorit grup.","Jalan Legian Kuta Bali"),
    S("21.30","Packing & tidur","Packing semua; bagasi 15 kg per orang di tiket pergi (cek tiket pulang). Alarm 03.45.",HOTEL,null,true)
-  ],{curfew:"Tidur sebelum 23.00"})
+  ],{curfew:"Tidur sebelum 23.00"}),
+ O(8,"Canggu cafe hopping & pantai","chill","Cafe, pantai, santai",IMG.coast,"09.30 – 21.30","Sarapan di cafe Canggu, jalan di Batu Bolong, Pererenan, dan Pura Batu Mejan, gelato, sunset di Echo Beach. Tanpa club.",["Batu Bolong","Pererenan","Echo Beach","Cafe Canggu"],
+  "Mobil + driver. Legian → Canggu ±30–45 menit; sore macet.",
+  [1,"Canggu padat saat sore; motor gesit, tapi hati-hati hujan. Boleh ojol motor satu arah."],
+  [
+   S("09.30","Sarapan di Betelnut Cafe Canggu","Cafe sehat dan santai; datang awal.","Betelnut Cafe Canggu"),
+   S("11.00","Pantai Batu Bolong","Pantai berpasir hitam, banyak warung dan surfer.","Pantai Batu Bolong Canggu"),
+   S("12.30","Makan siang di Shady Shack","Cafe vegetarian-friendly yang populer.","The Shady Shack Canggu"),
+   S("14.00","Pererenan Beach & Pura Batu Mejan","Pantai lebih sepi, ada pura di tebing dekat Echo Beach.","Pura Batu Mejan Canggu"),
+   S("16.00","Gelato & kopi","Istirahat sambil nunggu sunset.","Gelato Secrets Canggu"),
+   S("17.45","Sunset di Echo Beach","Banyak warung dan bar pantai; ramai tapi seru.","Echo Beach Canggu"),
+   S("19.30","Dinner di Canggu","Pilih warung/resto sesuai selera.","Warung makan Canggu Bali"),
+   S("21.15","Balik hotel & packing","",HOTEL,null,true)
+  ],{curfew:"Balik hotel sebelum 22.30"})
  ]}
 ];
 
@@ -634,6 +665,66 @@ const PICKUPS=[
  ["Terminal domestik Ngurah Rai (DPS)",AIRPORT_ARR],
  ["Hotel: "+HOTEL_NAME,HOTEL]
 ];
+/* ============ OPSI LAIN DEKAT (per area) ============ */
+const AREA=[["penida",/Penida|Kelingking|Billabong|Crystal|Broken/],["kintamani",/Kintamani|Batur/],["bedugul",/Bedugul|Beratan|Handara|Jatiluwih/],["jimb",/Jimbaran|Menega|Kedonganan/],["ulu",/Uluwatu|Suluban|Melasti|Padang|Bingin|Pecatu/],["nusadua",/Nusa Dua|Tanjung Benoa|Geger|Pandawa|Garuda|Water Blow|Bali Collection/],["sanur",/Sanur|Denpasar|Mak Beng|Bajra|Museum Bali|Sindhu/],["ubud",/Ubud|Tegallalang|Tirta|Tampaksiring|Campuhan|Monkey|Tegenungan|Pulina|Ayung|Naughty Nuri's Ubud/],["canggu",/Canggu|Berawa|FINNS|Echo|Batu Bolong|Atlas|La Brisa|Crate|Tanah Lot|Pererenan|Batu Mejan/],["seminyak",/Seminyak|Petitenget|Potato|Mrs Sippy|KU DE TA|Kayu Aya|Merah Putih|Favela|Sisterfields|Made's/],["legian",/Legian|Kuta|Poppies|Beachwalk|Tuban|Joger|Krisna|Spa /]];
+const areaOf=q=>{for(const a of AREA)if(a[1].test(q))return a[0]};
+const AR={
+ legian:{e:[["Poppies Restaurant","Klasik di Poppies Lane, menu Indonesia & western"],["Made's Warung Seminyak","Warung terkenal, menu Indonesia lengkap (±10 mnt)"],["Naughty Nuri's Seminyak","Iga bakar andalan"],["Warung bakso / mie ayam Legian","Murah & cepat; cari yang ramai dan rating tinggi di Maps"]],
+  g:[["Pantai Double Six","Pantai lebih santai, ada bar pantai"],["Beachwalk Shopping Center","Jalan, ngadem, es krim"],["Waterbom Bali","Waterpark seru untuk grup (Kuta)"],["Pantai Kuta","Sunset & foto ikonik"]]},
+ seminyak:{e:[["Made's Warung Seminyak","Warung legendaris"],["Sisterfields Seminyak","Brunch & kopi populer"],["Sea Circus Seminyak","Cafe warna-warni, santai"],["Naughty Nuri's Seminyak","Iga bakar"]],
+  g:[["Pura Petitenget","Pura laut yang tenang"],["Pantai Petitenget","Pantai santai & sunset"],["Seminyak Square","Butik & kafe, aman kalau hujan"],["Jalan Kayu Aya Seminyak","Eat Street: dessert & kopi"]]},
+ canggu:{e:[["Crate Cafe Canggu","Brunch populer, antre"],["Betelnut Cafe Canggu","Cafe santai & sehat"],["The Shady Shack Canggu","Menu vegetarian-friendly"],["Warung makan Canggu","Nasi campur murah; cari yang rating tinggi"]],
+  g:[["Pantai Batu Bolong","Pantai hitam, banyak warung"],["Pantai Pererenan","Lebih sepi, sunset bagus"],["Pura Batu Mejan","Pura di tebing dekat Echo Beach"],["Tanah Lot","Pura di atas karang, sunset"]]},
+ ulu:{e:[["The Cashew Tree Uluwatu","Cafe teduh dan santai"],["Drifter Cafe Uluwatu","Cafe surf-style"],["Warung Suluban Beach","Warung dengan view tebing"],["Single Fin Bali","Bar tebing, view surfer"]],
+  g:[["Pantai Green Bowl","Pantai tersembunyi, tangga turun"],["Pantai Nyang Nyang","Pantai panjang & sepi"],["Pantai Dreamland","Pasir luas, ombak"],["Karang Boma Cliff","Tebing & sunset"]]},
+ jimb:{e:[["Menega Cafe Jimbaran","Seafood di pasir, klasik"],["Ganesha Cafe Jimbaran","Seafood tepi pantai"],["Pasar Ikan Kedonganan","Pilih ikan, bakar di warung sekitar"],["Warung ikan bakar Jimbaran","Cari warung ramai, tanya harga per kg"]],
+  g:[["Pantai Jimbaran","Jalan santai saat sunset"],["Pantai Balangan","Pantai tenang, sunset"],["Pantai Kedonganan","Perahu nelayan & sunset"],["Pantai Dreamland","±20 mnt dari Jimbaran"]]},
+ nusadua:{e:[["Bumbu Bali Restaurant","Masakan Bali di Tanjung Benoa"],["Bali Collection Nusa Dua","Banyak resto sekaligus"],["Warung makan Nusa Dua","Nasi campur & ayam betutu"],["Menega Cafe Jimbaran","Seafood, ±25 mnt"]],
+  g:[["Pantai Mengiat Nusa Dua","Pantai tenang"],["Museum Pasifika Nusa Dua","Museum seni, adem (aman hujan)"],["Pulau Penyu Tanjung Benoa","Konservasi penyu"],["Pura Geger Sawangan","Pura di tebing"]]},
+ ubud:{e:[["Warung Babi Guling Ibu Oka Ubud","Legendaris, datang sebelum jam makan"],["Warung Biah Ubud","Masakan Bali rumahan"],["Bebek Bengil Ubud","Bebek crispy, setting taman"],["Warung Nasi Ayam Kedewatan Ibu Mangku","Nasi ayam favorit"]],
+  g:[["Museum Puri Lukisan Ubud","Seni lukis Bali (aman hujan)"],["Goa Gajah","Pura gua bersejarah"],["Pasar Seni Ubud","Oleh-oleh & kerajinan"],["Campuhan Ridge Walk","Jalan santai di bukit"]]},
+ kintamani:{e:[["Restoran Batur Sari Kintamani","Buffet dengan view kaldera"],["Warung Kintamani view Batur","Cari yang view ke danau"],["Lakeview Restaurant Kintamani","Resto dengan pemandangan"],["Warung Kopi Kintamani","Kopi khas Kintamani"]],
+  g:[["Toya Devasya Hot Spring","Pemandian air panas di tepi danau"],["Pura Ulun Danu Batur","Pura besar di kaldera"],["Penelokan Viewpoint","Titik pandang kaldera"],["Kebun kopi Kintamani","Cicip kopi & lihat kebun"]]},
+ bedugul:{e:[["Pasar Bedugul","Makan jagung bakar, stroberi, sayur lokal"],["Warung Strawberry Bedugul","Camilan stroberi"],["Restoran Ulun Danu Beratan","Dekat pura, view danau"],["Warung makan Bedugul","Hangat dan sejuk"]],
+  g:[["Kebun Raya Eka Karya Bali","Kebun botani luas"],["Danau Buyan","Danau tenang"],["Danau Tamblingan","Hutan & danau"],["Pasar Bedugul","Buah & oleh-oleh"]]},
+ sanur:{e:[["Warung Mak Beng Sanur","Ikan goreng & sup ikan"],["Cafe Batu Jimbar Sanur","Cafe santai dekat pantai"],["Sindhu Market Sanur","Jajanan malam"],["Warung makan Denpasar","Nasi campur, cari rating tinggi"]],
+  g:[["Pantai Sanur","Jalur jalan tepi pantai"],["Museum Le Mayeur Sanur","Rumah pelukis (aman hujan)"],["Pantai Mertasari Sanur","Lebih sepi"],["Museum Bali Denpasar","Seni & budaya"]]},
+ penida:{e:[["Warung makan Sampalan Nusa Penida","Warung lokal"],["Warung dekat Crystal Bay","Makan sambil lihat pantai"],["Warung dekat Kelingking Nusa Penida","Warung dekat viewpoint"],["Warung dekat Diamond Beach Nusa Penida","Makan setelah turun"]],
+  g:[["Atuh Beach Nusa Penida","Pantai dengan batu karang"],["Diamond Beach Nusa Penida","Pantai ikonik, tangga turun"],["Goa Giri Putri Nusa Penida","Pura gua"],["Teletubbies Hill Nusa Penida","Bukit hijau"]]}
+};
+const BF=[["Nasi jinggo / bubur ayam dekat hotel","Cepat & murah; cari warung terdekat di Maps"],["Revolver Espresso Seminyak","Kopi & brunch (±15 mnt)"],["Sisterfields Seminyak","Brunch populer; reservasi untuk 7 orang"],["Sarapan hotel (cek paket)","Paling praktis kalau sudah termasuk"]];
+function groups(s){
+ if(s.grp)return s.grp;
+ if(s.move||!s.q)return[];
+ const bf=/sarapan|brunch/i.test(s.h),meal=bf||/makan|dinner|seafood|kuliner|ngopi|kopi|pasar malam|jajan|dessert|gelato/i.test(s.h);
+ const hot=s.q===HOTEL; if(hot&&!bf)return[];
+ const a=AR[areaOf(hot?"Legian":s.q)]; if(!a)return[];
+ const ql=s.q.toLowerCase(),ok=x=>!ql.includes(x[0].toLowerCase());
+ if(bf)return[{label:"Sarapan / brunch lain",items:(hot?BF:a.e).filter(ok)}];
+ if(meal)return[{label:"Makan di tempat lain (dekat sini)",items:a.e.filter(ok)},{label:"Habis makan, enaknya ke…",items:a.g.filter(ok)}];
+ return[{label:"Spot lain di dekat sini",items:a.g.filter(ok)}];
+}
+
+/* ============ DAY 2 (JUMAT): sholat Jumat di tiap opsi ============ */
+(function(){
+ const M=(a,b)=>[[a,b]];
+ function J(id,after,t,q,alts,times,warn){
+  const o=DAYS[1].options.find(x=>x.id===id);
+  Object.keys(times).forEach(k=>{const s=o.stops.find(x=>x.h.indexOf(k)===0);if(s)s.t=times[k]});
+  const i=o.stops.findIndex(x=>x.h.indexOf(after)===0);
+  o.stops.splice(i+1,0,S(t,"Sholat Jumat (laki-laki)","Khutbah umumnya mulai ±12.00 WITA; cek jadwal masjid. Yang tidak jumatan bisa makan atau ngopi dulu di dekat sana, lalu kumpul lagi.",q,"Pakai baju sopan, bawa peci/sarung, datang 15 menit lebih awal.",false,[{label:"Masjid lain di dekat sini",items:alts}]));
+  o.highlights=o.highlights.concat(["Sholat Jumat"]);o.summary+=" Sudah termasuk slot sholat Jumat.";o.warnJ=true;
+  if(warn)o.warn=(o.warn?o.warn+" ":"")+warn;
+ }
+ J(1,"Pantai Melasti","11.45","Masjid Pecatu Uluwatu Bali",[["Masjid Agung Ibnu Batutah Nusa Dua","Masjid besar, parkir luas (±30 mnt)"],["Masjid Jimbaran Bali","Cari yang terdekat di Maps"]],{"Makan siang":"13.00"});
+ J(2,"Water Blow","12.00","Masjid Agung Ibnu Batutah Nusa Dua",[["Masjid Jimbaran Bali","±20 mnt"],["Masjid Tanjung Benoa Bali","Kampung Bugis, dekat Tanjung Benoa"]],{"Water Blow":"11.00","Makan siang":"13.15","Pantai Pandawa":"14.45"});
+ J(3,"Watersport","11.45","Masjid Agung Ibnu Batutah Nusa Dua",[["Masjid Tanjung Benoa Bali","Paling dekat dari watersport"],["Masjid Jimbaran Bali","±20 mnt"]],{"Makan siang":"13.00","Pantai Geger":"14.30","Water Blow":"16.00","Bali Collection":"17.15"});
+ J(4,"Angel's","11.45","Masjid Sampalan Nusa Penida",[["Masjid Toya Pakeh Nusa Penida","Dekat pelabuhan Toya Pakeh"],["Masjid terdekat Nusa Penida","Cari di Maps"]],{"Angel's":"10.15","Makan siang":"13.15"},"Masjid di Nusa Penida terbatas (Sampalan/Toya Pakeh); cek jam khutbah dan pastikan boat balik tidak terlambat.");
+ J(5,"Padang Padang","12.00","Masjid Pecatu Uluwatu Bali",[["Masjid Agung Ibnu Batutah Nusa Dua","±30 mnt"],["Masjid Jimbaran Bali","±25 mnt"]],{"Padang Padang":"10.45","Bingin":"13.15","Sundays":"14.45"});
+ J(6,"Makan di Warung Mak Beng","12.00","Masjid Agung Sudirman Denpasar",[["Masjid Sanur Denpasar","Dekat Pantai Sanur"],["Masjid Kepaon Denpasar","Cari yang terdekat di Maps"]],{"Museum Bali":"13.30","Monumen":"15.15"});
+ DAYS[1].intro+=" Hari ini Jumat: tiap opsi sudah ada slot sholat Jumat ±12.00 WITA.";
+})();
+
 const TOTAL_OPTS=DAYS.reduce((a,d)=>a+d.options.length,0);
 
 /* ============ RENDER ============ */
@@ -642,16 +733,36 @@ const tag=a=>a.map(x=>`<span class="tag">${esc(x)}</span>`).join("");
 const dayOf=n=>DAYS.find(d=>d.n===n);
 const RATE=["⛔ Tidak disarankan","⚠️ Bisa, tapi capek","👍 Cocok"];
 const linkBtn=(l,cls)=>`<a class="btn ${cls||""}" target="_blank" rel="noopener" href="${l[1]}">${esc(l[0])} ↗</a>`;
-const stopsHtml=st=>st.map(s=>`
+/* ===== render stop + opsi lain + preview ===== */
+const encq=encodeURIComponent;
+const qOf=n=>/bali/i.test(n)?n:n+" Bali";
+const embed=q=>"https://maps.google.com/maps?q="+encq(q)+"&z=15&output=embed";
+const photo=q=>"https://www.google.com/search?tbm=isch&q="+encq(q);
+const placeBtns=q=>`<a class="btn map" target="_blank" rel="noopener" href="${maps(q)}">📍 Buka di Google Maps</a><button class="btn map pv" data-q="${esc(q)}">👁 Preview</button><a class="btn map" target="_blank" rel="noopener" href="${photo(q)}">📷 Foto</a>`;
+const altCount=g=>g.reduce((a,x)=>a+x.items.length,0);
+const altHtml=g=>g.map(x=>`<div class="altgrp"><h5>${esc(x.label)}</h5><div class="alts">${x.items.map(it=>{const q=qOf(it[0]);return `<div class="alt pvw"><b>${esc(it[0])}</b><small>${esc(it[1])}</small><div class="brow">${placeBtns(q)}</div><div class="pvbox"></div></div>`}).join("")}</div></div>`).join("");
+const stopsHtml=st=>st.map(s=>{
+  const g=groups(s).filter(x=>x.items.length),n=altCount(g);
+  return `
     <div class="stop">
      <div class="tm">${esc(s.t)}</div><div class="rail"></div>
-     <div class="card${s.move?" move":""}">
+     <div class="card pvw${s.move?" move":""}">
       <h4>${esc(s.h)}</h4>
       ${s.d?`<p>${esc(s.d)}</p>`:""}
       ${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
-      ${s.q?`<a class="btn map" target="_blank" rel="noopener" href="${maps(s.q)}">📍 Buka di Google Maps</a>`:""}
+      ${s.q?`<div class="brow">${placeBtns(s.q)}${n?`<button class="btn alt-t" aria-expanded="false">🔀 Opsi lain dekat sini (${n})</button>`:""}</div><div class="pvbox"></div>`:""}
+      ${n?`<div class="altpanel" hidden>${altHtml(g)}</div>`:""}
      </div>
-    </div>`).join("");
+    </div>`}).join("");
+document.addEventListener("click",e=>{
+  const pv=e.target.closest&&e.target.closest(".pv");
+  if(pv){const w=pv.closest(".pvw"),box=w.querySelector(":scope>.pvbox");
+    if(box.firstChild){box.innerHTML="";pv.textContent="👁 Preview"}
+    else{box.innerHTML=`<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Preview ${esc(pv.dataset.q)}" src="${embed(pv.dataset.q)}"></iframe>`;pv.textContent="✕ Tutup preview"}
+    return}
+  const at=e.target.closest&&e.target.closest(".alt-t");
+  if(at){const p=at.closest(".card").querySelector(":scope>.altpanel"),open=p.hidden;p.hidden=!open;at.setAttribute("aria-expanded",open);at.textContent=(open?"▲ Tutup opsi lain":"🔀 Opsi lain dekat sini ("+p.querySelectorAll(".alt").length+")")}
+});
 
 function home(){
   $app.innerHTML=`
@@ -779,6 +890,7 @@ function optionPage(n,m){
     <div class="meta"><small>${o.curfew?"Batas pulang":"Base"}</small><b>${esc(o.curfew||HOTEL_NAME)}</b></div>
    </div>
    ${o.warn?`<div class="note warn"><b>Catatan:</b> ${esc(o.warn)}</div>`:""}
+   ${o.warnJ?`<div class="note warn"><b>Hari Jumat:</b> sholat Jumat (laki-laki) sudah diselipkan ±12.00 WITA lengkap dengan masjid terdekat dan alternatifnya. Khutbah biasanya mulai sekitar 12.00, jadi cek jadwal masjid. Yang tidak jumatan bisa makan atau ngopi dulu di dekat sana.</div>`:""}
    ${n===4?`<div class="note warn"><b>Ingat:</b> pulang Senin 07.00, keluar hotel ±04.15. Kalau pilih opsi malam, packing dulu sebelum keluar.</div>`:""}
    <div class="tbox">
     <div class="tabs" id="ttabs"><button class="tab on" data-t="car">🚗 Mobil</button><button class="tab" data-t="bike">🏍 Motor</button></div>
