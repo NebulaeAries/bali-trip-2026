@@ -229,6 +229,41 @@ html.fx.moved .cur-dot,html.fx.moved .cur-ring{opacity:1}
 
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important}.cur-dot,.cur-ring,.spark,.ripple,.burst,.bub,.wave{display:none!important}html.fx,html.fx *{cursor:auto!important}.tilt{transform:none!important}}
 @media(hover:none){html.fx,html.fx *{cursor:auto!important}.cur-dot,.cur-ring{display:none}}
+/* ===== tambahan v3 ===== */
+.flight{background:#fff;border-radius:22px;padding:24px 28px;box-shadow:0 14px 40px #183a3012;margin-top:30px}
+.fl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.fl-row{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.fl-row b{font-family:'Playfair Display';font-size:38px;display:block;line-height:1}
+.fl-row small{font-size:12px;color:var(--muted);display:block;margin-top:6px}
+.fl-row>div:last-child{text-align:right}
+.fl-line{display:flex;align-items:center;gap:10px;min-width:120px;color:var(--teal)}
+.fl-line i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#b9d9ca 0 6px,transparent 6px 12px)}
+.fl-line span{animation:plane 3s ease-in-out infinite}
+@keyframes plane{50%{translate:6px -4px}}
+.fl-notes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:#3c524c}
+.fl-notes span{background:#edf3ee;border-radius:30px;padding:7px 12px}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.fchip{font:600 12px 'DM Sans',sans-serif;border:1px solid var(--line);background:#fff;color:#3c524c;padding:9px 15px;border-radius:30px;cursor:pointer;transition:.2s}
+.fchip:hover{border-color:var(--teal);transform:translateY(-2px)}
+.fchip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.fchip:active{transform:scale(.94)}
+.optcard.pop{animation:popIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes popIn{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
+.optcard.rv.pop{opacity:1}
+.tbox{background:#fff;border-radius:20px;padding:18px 22px 22px;margin:6px 0 18px;box-shadow:0 10px 30px #183a3010}
+.tabs{display:inline-flex;background:#eef3ee;border-radius:30px;padding:4px;gap:4px;margin-bottom:14px}
+.tab{font:700 12px 'DM Sans',sans-serif;border:0;background:transparent;padding:9px 18px;border-radius:30px;cursor:pointer;color:var(--muted);transition:.2s}
+.tab.on{background:var(--teal);color:#fff;box-shadow:0 6px 16px #2b777040}
+.tab:active{transform:scale(.94)}
+.tpanel{display:none;font-size:13px;line-height:1.7;color:#3c524c}
+.tpanel.on{display:block;animation:fade .35s ease}
+.tpanel p{margin:0 0 12px}
+.note.warn{background:#fff3ea;color:#6b3a22;border:1px solid #f3cdb8}
+.note.warn b{color:#c2562a}
+.otherchips{display:flex;gap:8px;flex-wrap:wrap}
+.optchip.more{background:#eef4f0;border-style:dashed}
+.optchip.more small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){.fl-row{grid-template-columns:1fr;gap:12px}.fl-row>div:last-child{text-align:left}.fl-line{display:none}.fl-row b{font-size:32px}}
 </style>
 </head>
 <body>
@@ -238,13 +273,14 @@ html.fx.moved .cur-dot,html.fx.moved .cur-ring{opacity:1}
     <a href="#/" data-r="home">HOME</a>
     <a href="#/day/1" data-r="day">ITINERARY</a>
     <a href="#/transport" data-r="transport">TRANSPORT</a>
+    <a href="#/pulang" data-r="pulang">PULANG</a>
     <a href="#/budget" data-r="budget">BUDGET</a>
   </nav>
 </div></div>
 
 <div id="app"></div>
 
-<footer><div class="wrap footerrow"><div><div class="eyebrow">Seven people. One island.</div><h2>Make room for<br>the unexpected.</h2></div><div class="small">Draft itinerary — belum termasuk booking dan konfirmasi harga. Jam & harga adalah estimasi; cek ulang ke venue/vendor sebelum berangkat. Kunci tanggal, jam penerbangan pulang, hotel, dan kendaraan sebelum finalisasi.</div></div></footer>
+<footer><div class="wrap footerrow"><div><div class="eyebrow">Seven people. One island.</div><h2>Make room for<br>the unexpected.</h2></div><div class="small">Draft itinerary — belum termasuk booking dan konfirmasi harga. Jam & harga adalah estimasi; cek ulang ke venue/vendor sebelum berangkat. Kunci tiket pulang, hotel, dan kendaraan sebelum finalisasi.</div></div></footer>
 
 <script>
 /* ============ HELPERS ============ */
@@ -258,7 +294,7 @@ const IMG={
 };
 const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const dirs=(stops)=>{
-  const q=stops.filter(Boolean);
+  const q=stops.filter((x,i,a)=>x&&x!==a[i-1]).slice(0,10);
   if(q.length<2)return maps(q[0]||"Bali");
   const o=encodeURIComponent(q[0]),d=encodeURIComponent(q[q.length-1]);
   const w=q.slice(1,-1).map(encodeURIComponent).join("%7C");
@@ -267,244 +303,424 @@ const dirs=(stops)=>{
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ============ DATA ============ */
-const HOTEL="Seminyak Bali";
+/* ASUMSI: "asananta" = Ananta Legian Hotel (Legian). Ganti HOTEL kalau nama/lokasinya beda. */
+const HOTEL="Ananta Legian Hotel";
+const HOTEL_NAME="Ananta Legian Hotel (Legian)";
+const AIRPORT_ARR="Terminal Domestik Bandara Ngurah Rai Bali";
 const AIRPORT="Bandara Internasional I Gusti Ngurah Rai";
+const CAT={chill:"Santai",alam:"Alam",party:"Party",beach:"Beach club",budaya:"Budaya & kuliner",adv:"Adventure",fam:"Keluarga"};
+const S=(t,h,d,q,tip,move)=>({t,h,d,q,tip,move});
+const O=(id,name,cat,vibe,img,dur,summary,highlights,c,b,stops,x)=>Object.assign({id,name,cat,vibe,img,dur,summary,highlights,car:c,bike:b,stops},x||{});
+/* b = [rating 2/1/0, teks]  → 2 = cocok, 1 = bisa tapi capek, 0 = tidak disarankan */
+
+const FLIGHT_STOPS=[
+ S("10.30","Kumpul di Soekarno-Hatta Terminal 2","Kumpul semua peserta, check-in bagasi (jatah 15 kg per orang di e-ticket), sarapan ringan. Check-in ditutup 60 menit sebelum terbang; disarankan tiba 2–3 jam sebelumnya.","Bandara Soekarno-Hatta Terminal 2","Siapkan KTP sesuai nama di tiket. Boarding gate dibuka 45 menit sebelum berangkat."),
+ S("12.50","Terbang CGK → DPS (AirAsia QZ814)","Kamis 10 Des 2026. Mendarat 15.40 waktu Bali (WITA = WIB +1 jam). Powerbank & dokumen taruh di tas kabin."),
+ S("15.40","Mendarat di Ngurah Rai (Terminal D)","Ambil bagasi, lalu keluar ke area kedatangan. Jam di HP maju 1 jam kalau belum otomatis.",AIRPORT_ARR),
+ S("16.10","Transfer ke Legian","Grab/Gojek via lounge resmi, taksi resmi bandara, atau van pre-book. Bandara → Legian sekitar 20–40 menit tergantung macet. Konfirmasi harga sebelum jalan.","Grab Lounge Bandara Ngurah Rai Bali","Jangan terima tawaran driver tak resmi di dalam terminal."),
+ S("17.00","Check-in "+HOTEL_NAME,"Simpan koper, mandi, siap-siap keluar.",HOTEL)
+];
+
 const DAYS=[
-{n:1,title:"Touchdown & unwind",area:"Arrival / Seminyak",img:IMG.resort,
- intro:"Hari pertama sengaja ringan: mendarat, check-in, sunset, makan enak. Pilih mau santai di Seminyak atau lebih rame di Kuta–Legian.",
+{n:1,date:"Kamis, 10 Des",title:"Touchdown & unwind",area:"Arrival / Legian",img:IMG.resort,
+ intro:"Mendarat 15.40, check-in sekitar 17.00, jadi hari pertama fokus ke sore–malam. Pilih santai di Legian, sunset Seminyak, seafood Kedonganan, atau langsung nyalain malam pertama.",
  options:[
- {id:1,name:"Sunset santai Seminyak",vibe:"Chill",img:IMG.coast,dur:"Sore – malam",
-  summary:"Check-in, sunset di Seminyak Beach, dinner Indonesian fine dining, lalu jalan santai di Eat Street.",
-  highlights:["Sunset Seminyak Beach","Dinner Merah Putih","Jalan Kayu Aya (Eat Street)"],
-  transport:"7 orang = 2 GrabCar/GoCar dari bandara, atau 1 Hiace/van pre-book (lebih praktis bawa koper). Hotel → pantai → resto bisa jalan kaki/ojol pendek di area Seminyak.",
-  stops:[
-   {t:"10.00",h:"Kumpul di Bandara Soekarno-Hatta",d:"Kumpul semua peserta, check-in bagasi, dan sarapan ringan. Domestik idealnya tiba 2 jam sebelum terbang.",q:"Bandara Soekarno-Hatta"},
-   {t:"12.00",h:"Terbang Jakarta → Bali",d:"Durasi terbang sekitar 2 jam 15 menit. Bali pakai WITA (+1 jam dari Jakarta), jadi jam di HP akan maju satu jam.",tip:"Taruh powerbank & dokumen di tas kabin. Cek jam keberangkatan di tiket final."},
-   {t:"15.15*",h:"Mendarat di Bandara Ngurah Rai (DPS)",d:"Ambil bagasi lalu keluar ke area kedatangan. Estimasi — sesuaikan dengan jam tiba di tiket kalian.",q:AIRPORT},
-   {t:"15.45",h:"Naik transfer ke hotel",d:"Kalau pakai Grab/Gojek: menuju lounge/titik jemput resmi di bandara. Kalau pre-book driver: konfirmasi titik jemput lewat chat. Jangan terima tawaran dari driver tidak resmi di dalam terminal.",q:"Grab Lounge Bandara Ngurah Rai Bali",tip:"Perjalanan bandara → Seminyak biasanya 30–60 menit tergantung macet."},
-   {t:"16.45",h:"Check-in hotel & istirahat",d:"Simpan koper, mandi, siap-siap sunset. Cek ulang jadwal tiap hari bareng grup.",q:HOTEL},
-   {t:"17.45",h:"Sunset di Seminyak Beach",d:"Jalan santai di pasir, foto grup, duduk di bean bag/bar pantai sambil nunggu matahari tenggelam.",q:"Seminyak Beach Bali"},
-   {t:"19.15",h:"Dinner di Merah Putih",d:"Resto Indonesian modern dengan interior megah. Reservasi dulu untuk 7 orang, terutama weekend.",q:"Merah Putih Restaurant Seminyak"},
-   {t:"21.00",h:"Walk di Jalan Kayu Aya (Eat Street)",d:"Opsional: cari dessert, kopi, atau langsung balik hotel buat istirahat sebelum besok full day.",q:"Jalan Kayu Aya Seminyak"}
-  ]},
- {id:2,name:"Kuta–Legian active",vibe:"Lebih rame",img:IMG.club,dur:"Sore – tengah malam",
-  summary:"Sunset di Pantai Kuta, belanja & makan di Beachwalk, dinner Poppies Lane, dan opsional lanjut La Favela.",
-  highlights:["Sunset Pantai Kuta","Beachwalk Shopping Center","Opsi La Favela (21+)"],
-  transport:"Dari bandara ke Kuta paling dekat (±15–25 menit). Antar spot Kuta–Legian cukup pakai Grab/Gojek; 7 orang butuh 2 mobil.",
-  stops:[
-   {t:"10.00",h:"Kumpul di Bandara Soekarno-Hatta",d:"Check-in bagasi bareng, pastikan semua bawa KTP/identitas sesuai tiket.",q:"Bandara Soekarno-Hatta"},
-   {t:"12.00",h:"Terbang Jakarta → Bali",d:"Sekitar 2 jam 15 menit. Waktu Bali +1 jam dari Jakarta.",tip:"Cek jam tiket final; angka waktu di sini estimasi."},
-   {t:"15.15*",h:"Mendarat di Bandara Ngurah Rai (DPS)",d:"Ambil bagasi lalu menuju titik jemput transport.",q:AIRPORT},
-   {t:"15.45",h:"Transfer ke hotel",d:"Pakai Grab/Gojek via lounge resmi, taksi resmi bandara, atau van pre-book.",q:"Grab Lounge Bandara Ngurah Rai Bali"},
-   {t:"16.45",h:"Check-in & freshen up",d:"Istirahat sebentar sebelum keluar sore.",q:HOTEL},
-   {t:"17.30",h:"Sunset di Pantai Kuta",d:"Pantai paling ikonik, ramai dan seru untuk foto. Hindari tinggalkan barang tanpa dijaga.",q:"Pantai Kuta Bali"},
-   {t:"18.45",h:"Beachwalk Shopping Center",d:"Mall terbuka di tepi pantai, cocok buat cari oleh-oleh awal, makan ringan, atau sekadar jalan.",q:"Beachwalk Shopping Center Kuta"},
-   {t:"20.00",h:"Dinner di Poppies Restaurant",d:"Restoran klasik di area Poppies Lane, menu Indonesian dan western. Cocok untuk makan malam rame-rame.",q:"Poppies Restaurant Kuta Bali"},
-   {t:"21.30",h:"Opsional: La Favela",d:"Bar/club beratmosfer unik di Seminyak. Yang mau istirahat bisa langsung pulang hotel.",q:"La Favela Bali",tip:"21+, cek dress code & jam buka. Siapkan transport pulang, jangan menyetir setelah minum."}
-  ]}
+ O(1,"Legian sunset & street food","chill","Chill, dekat hotel",IMG.coast,"17.00 – 22.00","Check-in, sunset di Pantai Legian, makan malam di Jalan Legian, lalu pijat atau istirahat.",["Pantai Legian","Jalan Legian","Spa/pijat"],
+  "Dari bandara 1 van atau 2 GrabCar. Setelah itu semua spot di sekitar hotel bisa jalan kaki atau Grab pendek.",
+  [2,"Spot sekitar hotel cuma 5–15 menit. Motor sewaan enak, tapi hari ini baru mendarat, ojol motor (GoRide/GrabBike) cukup."],
+  FLIGHT_STOPS.concat([
+   S("17.50","Sunset di Pantai Legian","Jalan di pasir, foto grup, duduk di bar pantai. Pantai lebih tenang dibanding Kuta.","Pantai Legian Bali"),
+   S("19.00","Dinner di Jalan Legian","Banyak pilihan warung, kafe, dan resto. Pilih sesuai selera grup; cek kapasitas untuk 7 orang.","Jalan Legian Kuta Bali"),
+   S("21.00","Pijat atau spa dekat hotel","Opsional: pijat setelah perjalanan. Booking dulu untuk grup.","Spa Legian Bali"),
+   S("22.00","Balik hotel & istirahat","Besok mulai eksplor penuh.",HOTEL,null,true)
+  ])),
+ O(2,"Seminyak sunset & Merah Putih","chill","Chill, sedikit fancy",IMG.resort,"17.00 – 22.30","Sunset di Seminyak Beach, makan malam di Merah Putih, lalu jalan di Eat Street.",["Seminyak Beach","Merah Putih","Jalan Kayu Aya"],
+  "Hotel → Seminyak 10–20 menit. 2 GrabCar atau 1 van; pulang malam pakai Grab.",
+  [2,"Seminyak dekat dari Legian. Motor cocok kalau semua nyaman bawa motor di malam hari; kalau tidak, GoRide/GrabBike."],
+  FLIGHT_STOPS.concat([
+   S("17.45","Menuju Seminyak Beach","Dari hotel sekitar 15 menit.","Seminyak Beach Bali"),
+   S("18.15","Sunset Seminyak Beach","Duduk di bean bag atau bar pantai sambil nunggu matahari tenggelam.","Seminyak Beach Bali"),
+   S("19.30","Dinner di Merah Putih","Resto Indonesian modern. Reservasi untuk 7 orang, terutama weekend.","Merah Putih Restaurant Seminyak"),
+   S("21.15","Jalan di Jalan Kayu Aya (Eat Street)","Cari dessert, kopi, atau sekadar jalan.","Jalan Kayu Aya Seminyak"),
+   S("22.15","Pulang ke hotel","",HOTEL,null,true)
+  ])),
+ O(3,"Kuta Beach & Beachwalk","chill","Rame & dekat",IMG.club,"17.00 – 22.00","Sunset di Pantai Kuta, belanja & jalan di Beachwalk, dinner di Poppies Lane.",["Pantai Kuta","Beachwalk","Poppies"],
+  "Kuta dekat dari Legian; Grab 5–10 menit antar titik. 2 GrabCar atau jalan kaki.",
+  [2,"Jarak sangat dekat. Motor/ojol motor paling praktis, atau jalan kaki di sebagian rute."],
+  FLIGHT_STOPS.concat([
+   S("17.30","Sunset di Pantai Kuta","Pantai paling ikonik, ramai dan seru untuk foto. Jaga barang bawaan.","Pantai Kuta Bali"),
+   S("18.45","Beachwalk Shopping Center","Mall terbuka dekat pantai; cocok buat jalan, makan ringan, dan beli oleh-oleh awal.","Beachwalk Shopping Center Kuta"),
+   S("20.00","Dinner di Poppies Restaurant","Restoran klasik di Poppies Lane, menu Indonesian dan western.","Poppies Restaurant Kuta Bali"),
+   S("21.45","Pulang ke hotel","",HOTEL,null,true)
+  ])),
+ O(4,"Seafood Kedonganan","budaya","Seafood tepi pantai",IMG.coast,"17.00 – 21.30","Check-in, lalu makan seafood bakar di Pantai Kedonganan (dekat bandara), santai lihat sunset.",["Kedonganan","Seafood bakar","Sunset pantai"],
+  "Hotel → Kedonganan ±25–35 menit. 2 GrabCar atau van; tanya harga per kg sebelum pesan.",
+  [1,"Jaraknya lumayan dan malam hari ramai. Bisa dengan motor, tapi paling nyaman pakai Grab mobil."],
+  FLIGHT_STOPS.concat([
+   S("17.45","Menuju Pantai Kedonganan","Dari Legian sekitar 25–35 menit.","Pantai Kedonganan Bali"),
+   S("18.15","Sunset di Kedonganan","Pantai tenang dengan perahu nelayan; datang sebelum matahari terbenam.","Pantai Kedonganan Bali"),
+   S("18.45","Seafood bakar di Kedonganan","Pilih ikan/udang/cumi, bakar, makan di meja pasir. Konfirmasi harga per kg dan biaya masak dulu.","Seafood Kedonganan Bali","Pesan jumlah pas; seafood bisa mahal kalau tidak ditimbang jelas."),
+   S("21.00","Pulang ke hotel","",HOTEL,null,true)
+  ])),
+ O(5,"Legian night out (lite)","party","Mulai party tipis-tipis",IMG.night,"17.00 – 00.30","Check-in, dinner santai, lalu cicip nightlife Legian di Sky Garden. Besok tetap fresh, jadi pulang sebelum lewat tengah malam.",["Sky Garden","Nightlife Legian"],
+  "Dari bandara 1 van/2 mobil; malam pakai Grab, jangan menyetir setelah minum.",
+  [1,"Malam + minum + motor = jangan. Pakai Grab mobil untuk pulang."],
+  FLIGHT_STOPS.concat([
+   S("18.00","Istirahat & siap-siap","Mandi, ganti baju, makan malam di sekitar hotel.",HOTEL),
+   S("19.30","Dinner di Jalan Legian","Cari resto di sekitar Legian.","Jalan Legian Kuta Bali"),
+   S("21.30","Sky Garden Bali","Klub multi-lantai di Legian dengan rooftop. Cek event, dress code, usia (21+), dan harga masuk.","Sky Garden Bali Legian","Siapkan transport pulang. Besok full day, pulang sebelum 00.30."),
+   S("00.30","Pulang ke hotel","",HOTEL,null,true)
+  ]),{warn:"Besok mulai pagi untuk eksplor. Batasi malam ini."})
  ]},
-{n:2,title:"Cliffs, beach & sunset",area:"South Bali / Uluwatu",img:IMG.coast,
- intro:"Seharian di selatan Bali: air biru, tebing kapur, pura di ujung tebing, dan seafood di pantai. Pilih rute pantai atau rute budaya.",
+
+{n:2,date:"Jumat, 11 Des",title:"Cliffs, beach & sunset",area:"South Bali",img:IMG.coast,
+ intro:"Seharian di Bali selatan atau menyeberang ke Nusa Penida. Pilih rute tebing klasik, budaya & taman, watersport, beach club Uluwatu, kuliner, atau adventure pulau.",
  options:[
- {id:1,name:"Pantai & tebing Uluwatu",vibe:"Alam & sunset",img:IMG.coast,dur:"08.30 – 21.30",
-  summary:"Melasti Beach, Suluban, Pura Luhur Uluwatu + Kecak Fire Dance, lalu seafood di Jimbaran.",
-  highlights:["Pantai Melasti","Pantai Suluban","Kecak Dance sunset","Seafood Jimbaran"],
-  transport:"Paling nyaman sewa mobil + driver (Hiace 10 seat, atau 2 Innova/Avanza) 10–12 jam. Rute jauh antar titik, ojol kadang susah di area tebing.",
-  stops:[
-   {t:"08.30",h:"Sarapan & berangkat dari hotel",d:"Sarapan di hotel, bawa air minum, topi, sunscreen, dan sandal nyaman. Mobil sewaan jemput di lobi.",q:HOTEL},
-   {t:"10.30",h:"Pantai Melasti",d:"Pantai berpasir putih dengan tebing kapur tinggi dan air biru. Main air, foto, dan santai di tepi pantai.",q:"Pantai Melasti Bali",tip:"Datang lebih pagi biar belum terlalu panas dan ramai."},
-   {t:"12.30",h:"Makan siang di Pantai Suluban",d:"Turun ke area tebing/gua dengan warung-warung dengan pemandangan laut. Siapkan tenaga untuk naik-turun tangga.",q:"Pantai Suluban Uluwatu"},
-   {t:"14.30",h:"Santai / ngopi sambil nunggu sore",d:"Waktu longgar untuk istirahat, ngopi, atau belanja kecil di area Uluwatu sebelum ke pura.",q:"Uluwatu Bali cafe"},
-   {t:"16.30",h:"Pura Luhur Uluwatu",d:"Pura di ujung tebing dengan pemandangan laut luas. Pakai kain/sarung yang disediakan. Awas monyet — simpan kacamata, topi, dan HP.",q:"Pura Luhur Uluwatu",tip:"Jaga barang berharga dari monyet. Pastikan semua sopan dalam berpakaian."},
-   {t:"18.00",h:"Kecak Fire Dance",d:"Pertunjukan tari Kecak saat matahari tenggelam di amfiteater pura. Datang lebih awal untuk dapat tempat duduk.",q:"Uluwatu Temple Kecak Fire Dance Amphitheater",tip:"Cek jadwal & tiket pertunjukan hari itu sebelum berangkat."},
-   {t:"19.45",h:"Seafood dinner di Jimbaran",d:"Makan malam di tepi pantai dengan meja di pasir. Tanyakan harga per kg seafood sebelum pesan.",q:"Menega Cafe Jimbaran"},
-   {t:"21.30",h:"Kembali ke hotel",d:"Perjalanan balik sekitar 45–60 menit dari Jimbaran.",q:HOTEL}
-  ]},
- {id:2,name:"Culture & Pantai Pandawa",vibe:"Santai & ramah keluarga",img:IMG.resort,dur:"09.00 – 21.30",
-  summary:"GWK Cultural Park, Water Blow, Pantai Pandawa, sunset di Single Fin, lalu seafood Jimbaran.",
-  highlights:["GWK Cultural Park","Water Blow Nusa Dua","Pantai Pandawa","Sunset Single Fin"],
-  transport:"Mobil + driver paling pas karena banyak titik. Kalau hemat: 2 GrabCar tapi harus pesan tiap pindah lokasi.",
-  stops:[
-   {t:"09.00",h:"Garuda Wisnu Kencana (GWK) Cultural Park",d:"Taman budaya dengan patung Garuda Wisnu Kencana raksasa, plaza, dan pertunjukan budaya. Siapkan 2 jam untuk explore.",q:"Garuda Wisnu Kencana Cultural Park",tip:"Datang pagi sebelum terik; cek jadwal pertunjukan hari itu."},
-   {t:"11.30",h:"Water Blow Nusa Dua",d:"Spot ombak yang menghantam batu karang dan menyembur tinggi — paling seru saat ombak besar. Singgah singkat saja.",q:"Water Blow Nusa Dua"},
-   {t:"12.30",h:"Makan siang di Nusa Dua",d:"Pilih resto/warung di area Nusa Dua atau sekitar Pandawa, sambil istirahat di tempat sejuk.",q:"Restoran Nusa Dua Bali"},
-   {t:"14.00",h:"Pantai Pandawa",d:"Pantai dengan tebing-tebing terukir dan patung Pandawa. Cocok untuk main air dan foto.",q:"Pantai Pandawa Bali"},
-   {t:"16.30",h:"Menuju Uluwatu & ngopi",d:"Perjalanan ±30–45 menit, cari tempat duduk yang bagus untuk sunset.",q:"Uluwatu Bali"},
-   {t:"17.15",h:"Sunset di Single Fin",d:"Bar/kafe di tebing Uluwatu dengan pemandangan surfer dan sunset. Cek jam operasional dan kebijakan reservasi.",q:"Single Fin Bali Uluwatu",tip:"Biasanya penuh saat sunset; datang lebih awal untuk dapat spot."},
-   {t:"19.45",h:"Seafood dinner di Jimbaran",d:"Makan malam seafood di pantai. Konfirmasi harga sebelum memesan.",q:"Menega Cafe Jimbaran"},
-   {t:"21.30",h:"Kembali ke hotel",d:"Perjalanan balik ke Seminyak, istirahat untuk besok ke Ubud.",q:HOTEL}
-  ]}
+ O(1,"Pantai & tebing Uluwatu","alam","Alam & sunset",IMG.coast,"08.30 – 21.30","Melasti Beach, Suluban, Pura Luhur Uluwatu + Kecak, lalu seafood di Jimbaran.",["Pantai Melasti","Pantai Suluban","Kecak sunset","Jimbaran"],
+  "Mobil + driver 10–12 jam (Hiace 10 seat atau 2 mobil). Legian → Uluwatu ±1–1,5 jam.",
+  [1,"Jarak jauh, ada tanjakan dan jalan sempit, ditambah musim hujan Desember. Bisa dengan motor kalau semua berpengalaman; bawa jas hujan."],
+  [
+   S("08.30","Sarapan & berangkat","Bawa air, topi, sunscreen, sandal nyaman.",HOTEL),
+   S("10.30","Pantai Melasti","Pantai pasir putih dengan tebing kapur. Main air dan foto.","Pantai Melasti Bali","Datang lebih pagi biar sepi."),
+   S("12.30","Makan siang di Pantai Suluban","Warung-warung dengan view laut dan tebing. Siapkan tenaga untuk tangga.","Pantai Suluban Uluwatu"),
+   S("14.30","Ngopi & santai di Uluwatu","Waktu longgar sebelum ke pura.","Uluwatu Bali cafe"),
+   S("16.30","Pura Luhur Uluwatu","Pura di ujung tebing. Pakai kain/sarung yang disediakan; awas monyet, simpan kacamata/HP.","Pura Luhur Uluwatu","Jaga barang dari monyet."),
+   S("18.00","Kecak Fire Dance","Pertunjukan saat matahari terbenam. Datang awal untuk tempat duduk.","Uluwatu Temple Kecak Fire Dance Amphitheater","Cek jadwal dan tiket hari itu."),
+   S("19.45","Seafood dinner di Jimbaran","Makan di tepi pantai; tanya harga per kg dulu.","Menega Cafe Jimbaran"),
+   S("21.30","Balik hotel","",HOTEL,null,true)
+  ]),
+ O(2,"GWK, Pandawa & Single Fin","fam","Budaya & santai",IMG.resort,"09.00 – 21.30","GWK Cultural Park, Water Blow, Pantai Pandawa, sunset di Single Fin, lalu seafood Jimbaran.",["GWK","Water Blow","Pantai Pandawa","Single Fin"],
+  "Mobil + driver paling pas karena banyak titik. Hotel → GWK ±1 jam.",
+  [1,"Banyak titik dan jauh. Motor bisa, tapi capek dan panas; pakai mobil kalau ada yang tidak nyaman."],
+  [
+   S("09.00","Garuda Wisnu Kencana Cultural Park","Taman budaya dengan patung GWK raksasa dan pertunjukan.","Garuda Wisnu Kencana Cultural Park","Datang pagi sebelum terik."),
+   S("11.30","Water Blow Nusa Dua","Ombak menghantam karang dan menyembur tinggi. Singgah singkat.","Water Blow Nusa Dua"),
+   S("12.30","Makan siang di Nusa Dua","Pilih resto di area Nusa Dua.","Restoran Nusa Dua Bali"),
+   S("14.00","Pantai Pandawa","Pantai dengan tebing terukir dan patung Pandawa.","Pantai Pandawa Bali"),
+   S("17.15","Sunset di Single Fin","Bar di tebing Uluwatu dengan view surfer dan sunset.","Single Fin Bali Uluwatu","Cenderung penuh saat sunset; datang lebih awal."),
+   S("19.45","Seafood dinner di Jimbaran","","Menega Cafe Jimbaran"),
+   S("21.30","Balik hotel","",HOTEL,null,true)
+  ]),
+ O(3,"Nusa Dua & watersport","adv","Air, pantai, seru",IMG.club,"09.00 – 20.00","Watersport di Tanjung Benoa, Water Blow, Pantai Geger, dan jalan-jalan di Bali Collection.",["Tanjung Benoa","Water Blow","Pantai Geger","Bali Collection"],
+  "Mobil/van 8–10 jam. Legian → Tanjung Benoa ±45–60 menit.",
+  [1,"Cukup jauh; motor bisa tapi kena panas dan bawa banyak barang basah. Mobil lebih nyaman."],
+  [
+   S("08.30","Berangkat dari hotel","Bawa baju ganti dan handuk.",HOTEL),
+   S("09.45","Watersport di Tanjung Benoa","Banana boat, jet ski, parasailing. Bandingkan paket beberapa operator, cek keselamatan.","Tanjung Benoa Water Sports","Cek ombak dan aturan keselamatan; simpan HP di dry bag."),
+   S("12.30","Makan siang di Tanjung Benoa/Nusa Dua","Seafood atau resto tepi pantai.","Restoran Tanjung Benoa Bali"),
+   S("14.00","Pantai Geger","Pantai tenang di Nusa Dua dengan air jernih.","Pantai Geger Nusa Dua"),
+   S("15.45","Water Blow Nusa Dua","Ombak menghantam karang; singgah sebentar.","Water Blow Nusa Dua"),
+   S("17.00","Bali Collection Nusa Dua","Jalan santai dan ngopi di area belanja terbuka.","Bali Collection Nusa Dua"),
+   S("19.00","Dinner di Nusa Dua / Jimbaran","","Menega Cafe Jimbaran"),
+   S("20.30","Balik hotel","",HOTEL,null,true)
+  ]),
+ O(4,"Nusa Penida day trip","adv","Adventure pulau",IMG.ubud,"06.00 – 20.00","Fast boat ke Nusa Penida: Kelingking, Angel's Billabong/Broken Beach, dan Crystal Bay.",["Kelingking","Angel's Billabong","Crystal Bay"],
+  "Pelabuhan Sanur ±45–60 menit dari hotel; antar-jemput pakai mobil/van. Banyak operator menyediakan paket tur lengkap dengan transport.",
+  [0,"Tidak disarankan: perlu pakai fast boat dan jalan di pulau berat. Pakai paket tur/operator di pulau, bukan motor sewaan sendiri."],
+  [
+   S("05.45","Berangkat ke Sanur","Sarapan ringan; bawa sunscreen, topi, baju ganti.",HOTEL),
+   S("06.45","Pelabuhan fast boat Sanur","Check-in tiket boat. Pilih operator resmi.","Sanur Harbor Fast Boat Bali","Cek kondisi laut dan kemungkinan boat dibatalkan karena ombak (Desember musim hujan)."),
+   S("08.15","Kelingking Beach","Spot tebing berbentuk T-Rex yang terkenal. Jalan sampai viewpoint saja.","Kelingking Beach Nusa Penida","Jalan curam dan licin saat hujan; hati-hati."),
+   S("10.30","Angel's Billabong & Broken Beach","Kolam alami dan jembatan batu karang. Jangan mendekat ke tepi saat ombak besar.","Angel's Billabong Nusa Penida"),
+   S("13.00","Makan siang","Warung di sekitar area wisata.","Warung makan Nusa Penida"),
+   S("15.00","Crystal Bay","Pantai berair jernih; santai atau snorkeling.","Crystal Bay Nusa Penida"),
+   S("17.00","Kembali ke Sanur dengan boat","Cek jadwal boat terakhir.","Sanur Harbor Fast Boat Bali"),
+   S("19.30","Dinner di Sanur / pulang","Mampir makan sebelum balik ke Legian.","Warung Mak Beng Sanur"),
+   S("21.00","Balik hotel","",HOTEL,null,true)
+  ],{nr:true,warn:"Hari panjang & bergantung cuaca/ombak. Siapkan rencana cadangan (opsi 1/2) kalau boat dibatalkan."}),
+ O(5,"Uluwatu beach club day","beach","Beach club & surf",IMG.club,"10.00 – 21.00","Padang Padang & Bingin, santai di Sundays Beach Club, sunset di Single Fin.",["Padang Padang","Bingin","Sundays Beach Club","Single Fin"],
+  "Mobil + driver; Uluwatu padat siang, driver tahu jalan pintas. 1–1,5 jam dari hotel.",
+  [1,"Bisa dengan motor (banyak turis lakukan), tapi tanjakan dan jalan sempit; jangan terburu-buru, apalagi sehabis minum."],
+  [
+   S("09.30","Berangkat dari hotel","",HOTEL),
+   S("11.00","Padang Padang Beach","Pantai kecil di antara tebing, dan masuk lewat gua kecil.","Padang Padang Beach"),
+   S("12.30","Bingin Beach","Pantai dengan warung dan spot surfing.","Bingin Beach Uluwatu"),
+   S("14.00","Sundays Beach Club","Beach club di tebing Uluwatu dengan kolam dan akses pantai. Cek tiket, minimum spend, dan aturan masuk.","Sundays Beach Club Uluwatu","Reservasi untuk grup 7 orang."),
+   S("17.30","Sunset di Single Fin","","Single Fin Bali Uluwatu"),
+   S("19.30","Dinner di Jimbaran","","Menega Cafe Jimbaran"),
+   S("21.00","Balik hotel","",HOTEL,null,true)
+  ]),
+ O(6,"Kuliner & budaya Denpasar–Sanur","budaya","Kuliner & budaya",IMG.brunch,"08.30 – 21.00","Jalan di Pantai Sanur, makan di Mak Beng, lihat Museum Bali dan Monumen Bajra Sandhi, lalu jajan di pasar malam.",["Pantai Sanur","Mak Beng","Museum Bali","Pasar Malam Sindhu"],
+  "Mobil/van atau 2 GrabCar. Jarak antar titik pendek (15–30 menit).",
+  [2,"Jarak antar titik pendek dan datar. Motor cocok; hati-hati macet Denpasar."],
+  [
+   S("08.30","Berangkat dari hotel","",HOTEL),
+   S("09.30","Jalan pagi di Pantai Sanur","Jalur pejalan kaki di tepi pantai, kafe, dan pantai tenang.","Pantai Sanur Bali"),
+   S("11.00","Makan di Warung Mak Beng","Warung legendaris dengan ikan goreng dan sup ikan. Cek jam buka dan kapasitas.","Warung Mak Beng Sanur"),
+   S("13.00","Museum Bali, Denpasar","Koleksi seni dan budaya Bali di jantung Denpasar.","Museum Bali Denpasar"),
+   S("15.00","Monumen Bajra Sandhi","Monumen perjuangan rakyat Bali dengan taman luas.","Monumen Bajra Sandhi Denpasar"),
+   S("18.00","Pasar Malam Sindhu Sanur","Jajan makanan khas di pasar malam.","Sindhu Night Market Sanur"),
+   S("20.00","Balik hotel","",HOTEL,null,true)
+  ])
  ]},
-{n:3,title:"Green escape",area:"Ubud / Highlands",img:IMG.ubud,
- intro:"Ganti suasana ke Bali yang hijau: sawah berundak, pura, pasar seni, kopi, dan jalan santai. Pilih rute klasik atau rute air terjun & monyet.",
+
+{n:3,date:"Sabtu, 12 Des",title:"Green escape",area:"Ubud / Highlands",img:IMG.ubud,
+ intro:"Ganti suasana ke Bali yang hijau: sawah, pura, air terjun, gunung, sampai rafting. Pilih rute klasik, air terjun, Kintamani, Bedugul, atau adventure.",
  options:[
- {id:1,name:"Classic Ubud",vibe:"Sawah, budaya, jalan santai",img:IMG.ubud,dur:"07.30 – 18.30",
-  summary:"Tegallalang, Tirta Empul, babi guling Ibu Oka, Ubud Palace & Market, sunset walk di Campuhan Ridge.",
-  highlights:["Tegallalang Rice Terrace","Pura Tirta Empul","Ubud Market","Campuhan Ridge"],
-  transport:"Mobil + driver 10 jam. Dari Seminyak ke Ubud ±1–1,5 jam, jadi berangkat pagi.",
-  stops:[
-   {t:"07.30",h:"Sarapan & berangkat",d:"Bawa air minum, sunscreen, dan sepatu/sandal nyaman untuk tangga sawah.",q:HOTEL},
-   {t:"09.30",h:"Tegallalang Rice Terrace",d:"Sawah berundak khas Ubud. Jalan menyusuri jalur, foto, dan cari spot swing/cafe dengan view.",q:"Tegallalang Rice Terrace",tip:"Datang pagi biar masih sepi dan cahaya enak untuk foto."},
-   {t:"11.15",h:"Pura Tirta Empul",d:"Pura dengan kolam pemandian suci. Pakai kain/sarung yang disediakan. Boleh sekadar lihat, ikut melukat bila mau.",q:"Pura Tirta Empul Tampaksiring",tip:"Berpakaian sopan; ikuti aturan petugas pura."},
-   {t:"13.00",h:"Makan siang: Babi Guling Ibu Oka",d:"Warung legendaris babi guling di pusat Ubud. Datang sebelum jam makan siang puncak agar tidak antre panjang.",q:"Warung Babi Guling Ibu Oka Ubud",tip:"Kalau ada yang tidak makan babi, siapkan alternatif warung di sekitar Ubud."},
-   {t:"14.30",h:"Ubud Palace & Ubud Art Market",d:"Lihat Puri Saren Agung, lalu belanja kerajinan di pasar seni — wajib tawar-menawar.",q:"Puri Saren Agung Ubud"},
-   {t:"15.30",h:"Pasar Seni Ubud",d:"Cari oleh-oleh: tas anyaman, kain, aksesoris, lukisan.",q:"Pasar Seni Ubud"},
-   {t:"16.45",h:"Campuhan Ridge Walk",d:"Jalur jalan kaki santai di punggung bukit dengan pemandangan hijau, pas untuk sore.",q:"Campuhan Ridge Walk Ubud"},
-   {t:"18.30",h:"Balik ke hotel",d:"Perjalanan balik ke Seminyak; makan malam bisa di dekat hotel.",q:HOTEL}
-  ]},
- {id:2,name:"Waterfall & monkey forest",vibe:"Lebih aktif & seru",img:IMG.brunch,dur:"08.00 – 18.00",
-  summary:"Tegenungan Waterfall, Sacred Monkey Forest, makan siang Naughty Nuri's, kopi di Bali Pulina.",
-  highlights:["Tegenungan Waterfall","Monkey Forest","Naughty Nuri's","Bali Pulina"],
-  transport:"Mobil + driver 10 jam. Tegenungan di jalur Ubud sehingga searah dari Seminyak.",
-  stops:[
-   {t:"08.00",h:"Sarapan & berangkat",d:"Siapkan baju ganti dan sandal anti-licin untuk air terjun.",q:HOTEL},
-   {t:"09.15",h:"Tegenungan Waterfall",d:"Air terjun yang mudah dijangkau dengan area berenang. Turun tangga lumayan banyak — siapkan tenaga untuk naik lagi.",q:"Tegenungan Waterfall",tip:"Barang berharga simpan di tas anti air; lantai licin."},
-   {t:"11.15",h:"Sacred Monkey Forest Sanctuary",d:"Hutan dengan ratusan monyet dan pura-pura kuno. Jangan bawa makanan terlihat dan jaga barang dari monyet.",q:"Sacred Monkey Forest Sanctuary Ubud",tip:"Jangan menatap atau menggoda monyet."},
-   {t:"13.00",h:"Makan siang di Naughty Nuri's Ubud",d:"Warung terkenal dengan iga bakar dan martini. Menu lain juga ada; bisa pilih sesuai selera grup.",q:"Naughty Nuri's Ubud"},
-   {t:"14.30",h:"Ubud Art Market",d:"Belanja oleh-oleh dan souvenir; siapkan uang tunai dan tawar-menawar.",q:"Pasar Seni Ubud"},
-   {t:"15.45",h:"Kopi & tur di Bali Pulina",d:"Agrowisata kopi dan teh dengan view sawah. Cicip aneka kopi dan teh khas Bali.",q:"Bali Pulina Agro Tourism"},
-   {t:"17.30",h:"Perjalanan pulang",d:"Siap-siap macet sore; waktu tempuh bisa lebih dari 1,5 jam.",q:HOTEL}
-  ]}
+ O(1,"Classic Ubud","budaya","Sawah & budaya",IMG.ubud,"07.30 – 18.30","Tegallalang, Tirta Empul, babi guling Ibu Oka, Ubud Palace & Market, sunset walk di Campuhan Ridge.",["Tegallalang","Tirta Empul","Ubud Market","Campuhan Ridge"],
+  "Mobil + driver 10 jam. Legian → Ubud ±1–1,5 jam.",
+  [1,"Jalur Ubud padat dan macet; motor lebih gesit tapi capek di cuaca hujan."],
+  [
+   S("07.30","Sarapan & berangkat","Bawa air, sunscreen, sandal nyaman.",HOTEL),
+   S("09.30","Tegallalang Rice Terrace","Sawah berundak khas Ubud.","Tegallalang Rice Terrace","Datang pagi biar sepi dan cahaya bagus."),
+   S("11.15","Pura Tirta Empul","Pura dengan kolam pemandian suci. Berpakaian sopan.","Pura Tirta Empul Tampaksiring"),
+   S("13.00","Babi Guling Ibu Oka","Warung legendaris di pusat Ubud. Datang sebelum jam makan puncak.","Warung Babi Guling Ibu Oka Ubud","Siapkan alternatif untuk yang tidak makan babi."),
+   S("14.30","Puri Saren Agung & Pasar Seni Ubud","Lihat puri lalu belanja kerajinan; tawar-menawar.","Pasar Seni Ubud"),
+   S("16.45","Campuhan Ridge Walk","Jalan santai di punggung bukit.","Campuhan Ridge Walk Ubud"),
+   S("18.30","Balik hotel","",HOTEL,null,true)
+  ]),
+ O(2,"Waterfall & Monkey Forest","alam","Air terjun & monyet",IMG.brunch,"08.00 – 18.00","Tegenungan Waterfall, Sacred Monkey Forest, makan siang Naughty Nuri's, kopi di Bali Pulina.",["Tegenungan","Monkey Forest","Naughty Nuri's","Bali Pulina"],
+  "Mobil + driver 10 jam. Tegenungan searah jalan ke Ubud.",
+  [1,"Tangga air terjun licin & hujan; motor bisa tapi siapkan jas hujan dan tas anti air."],
+  [
+   S("08.00","Sarapan & berangkat","Bawa baju ganti, sandal anti-licin.",HOTEL),
+   S("09.15","Tegenungan Waterfall","Air terjun mudah dijangkau dengan area berenang. Turun tangga cukup banyak.","Tegenungan Waterfall","Lantai licin; taruh barang berharga di tas anti air."),
+   S("11.15","Sacred Monkey Forest Sanctuary","Hutan dengan ratusan monyet dan pura. Jaga barang.","Sacred Monkey Forest Sanctuary Ubud","Jangan menggoda monyet."),
+   S("13.00","Makan siang di Naughty Nuri's","Warung terkenal dengan iga bakar.","Naughty Nuri's Ubud"),
+   S("14.30","Ubud Art Market","Belanja oleh-oleh.","Pasar Seni Ubud"),
+   S("15.45","Kopi di Bali Pulina","Agrowisata kopi dan teh dengan view sawah.","Bali Pulina Agro Tourism"),
+   S("17.30","Balik hotel","",HOTEL,null,true)
+  ]),
+ O(3,"Kintamani & Gunung Batur","alam","Pemandangan gunung",IMG.ubud,"07.30 – 19.00","Viewpoint Gunung Batur, makan siang dengan pemandangan kaldera, Tirta Empul, dan Tegallalang.",["Kintamani","Gunung Batur","Tirta Empul","Tegallalang"],
+  "Mobil + driver 10–11 jam. Legian → Kintamani ±2 jam.",
+  [0,"Tidak disarankan: jauh, tanjakan panjang, dingin dan hujan di dataran tinggi. Pakai mobil."],
+  [
+   S("07.30","Berangkat dari hotel","Bawa jaket tipis; Kintamani lebih dingin.",HOTEL),
+   S("10.00","Kintamani Batur Viewpoint","Pemandangan Gunung dan Danau Batur.","Kintamani Batur Viewpoint","Berkabut/berawan kalau hujan; cek cuaca."),
+   S("11.30","Makan siang dengan view kaldera","Banyak resto dengan pemandangan Gunung Batur.","Restoran Kintamani Batur Bali"),
+   S("13.30","Pura Tirta Empul","","Pura Tirta Empul Tampaksiring"),
+   S("15.30","Tegallalang Rice Terrace","","Tegallalang Rice Terrace"),
+   S("17.15","Perjalanan pulang","Siap-siap macet sore.",HOTEL,null,true)
+  ]),
+ O(4,"Bedugul & Jatiluwih","alam","Dataran tinggi hijau",IMG.resort,"07.00 – 19.00","Pura Ulun Danu Beratan, Handara Gate, dan sawah berundak Jatiluwih.",["Ulun Danu Beratan","Handara Gate","Jatiluwih"],
+  "Mobil + driver 11–12 jam. Legian → Bedugul ±2 jam, Bedugul → Jatiluwih ±1 jam.",
+  [0,"Tidak disarankan: jarak jauh, tanjakan dan kabut. Pakai mobil."],
+  [
+   S("07.00","Berangkat dari hotel","Bawa jaket dan jas hujan.",HOTEL),
+   S("09.30","Pura Ulun Danu Beratan","Pura di tepi danau; spot foto populer.","Pura Ulun Danu Beratan Bedugul"),
+   S("11.00","Handara Gate","Gerbang ikonik untuk foto. Cek tiket masuk.","Handara Gate Bali"),
+   S("12.30","Makan siang di Bedugul","Warung/resto dengan hawa sejuk.","Restoran Bedugul Bali"),
+   S("14.30","Jatiluwih Rice Terraces","Sawah berundak warisan dunia UNESCO; jalan santai.","Jatiluwih Rice Terraces"),
+   S("16.30","Perjalanan pulang","Bisa mampir ke Tanah Lot kalau waktu cukup.",HOTEL,null,true)
+  ]),
+ O(5,"Rafting Ayung + Ubud","adv","Adventure air",IMG.club,"08.00 – 18.00","Rafting di Sungai Ayung, makan siang, lalu jalan-jalan di Ubud.",["Ayung rafting","Ubud Market","Campuhan Ridge"],
+  "Paket rafting biasanya termasuk antar-jemput hotel; cek paket. Bisa juga mobil + driver.",
+  [1,"Motor ke titik rafting bisa, tapi baju basah; pakai paket transport."],
+  [
+   S("08.00","Berangkat / dijemput dari hotel","Pakai baju cepat kering, bawa baju ganti.",HOTEL),
+   S("09.30","Rafting Sungai Ayung","Arung jeram dengan pemandu, helm dan pelampung disediakan operator.","Sobek Ayung River Rafting Ubud","Pilih operator terpercaya dan cek aturan keselamatan; tidak ikut kalau ada yang tidak bisa berenang tanpa pemberitahuan."),
+   S("12.30","Makan siang","Biasanya termasuk di paket.","Restoran Ubud Bali"),
+   S("14.30","Ubud Art Market","","Pasar Seni Ubud"),
+   S("16.00","Campuhan Ridge Walk","","Campuhan Ridge Walk Ubud"),
+   S("18.00","Balik hotel","",HOTEL,null,true)
+  ])
  ]},
-{n:4,title:"Pool day, then party",area:"Canggu / Berawa",img:IMG.club,
- intro:"Hari paling fleksibel. Pilih beach club + sunset di Tanah Lot, atau full day-to-night dengan opsi nightlife. Yang non-party bisa pulang lebih awal.",
+
+{n:4,date:"Minggu, 13 Des",title:"Beach club day & last night",area:"Canggu / Seminyak / Legian",img:IMG.club,
+ intro:"Hari terakhir & malam terakhir. Karena pulang Senin jam 07.00 (keluar hotel sekitar 04.15), usahakan sudah di hotel sebelum tengah malam. Oleh-oleh juga harus kelar hari ini karena tidak ada Day 5. Ada opsi FINNS dan beach club lain yang mirip.",
  options:[
- {id:1,name:"Beach club & Tanah Lot",vibe:"Santai, ramah keluarga",img:IMG.club,dur:"09.30 – 21.00",
-  summary:"Brunch di Canggu, pool & beach club di FINNS, sunset di Tanah Lot, lalu dinner di Echo Beach.",
-  highlights:["Brunch Crate Cafe","FINNS Beach Club","Sunset Tanah Lot","Echo Beach"],
-  transport:"Mobil + driver (Hiace atau 2 mobil). Canggu biasanya macet sore — pakai driver supaya rute Tanah Lot lancar.",
-  stops:[
-   {t:"09.30",h:"Brunch di Crate Cafe Canggu",d:"Kafe populer dengan menu brunch. Datang lebih awal karena sering penuh di akhir pekan.",q:"Crate Cafe Canggu",tip:"Reservasi/antri dulu untuk 7 orang."},
-   {t:"11.30",h:"FINNS Beach Club",d:"Beach club dengan kolam, daybed, dan view laut. Cek minimum spend & tiket masuk sebelum datang.",q:"FINNS Beach Club Bali",tip:"Cek aturan masuk, usia, dan ketentuan anak di venue."},
-   {t:"15.30",h:"Perjalanan ke Tanah Lot",d:"Dari Berawa ±30–45 menit tergantung macet.",q:"Tanah Lot Temple Bali"},
-   {t:"16.30",h:"Tanah Lot Temple",d:"Pura di atas batu karang di laut — salah satu sunset terbaik di Bali. Jalan di area pura, foto, dan cari spot nonton sunset.",q:"Tanah Lot Temple Bali",tip:"Air pasang bisa menutup akses ke batu; ikuti arahan petugas."},
-   {t:"18.45",h:"Dinner di Echo Beach",d:"Area pantai di Canggu dengan banyak warung dan resto tepi pantai.",q:"Echo Beach Canggu"},
-   {t:"20.30",h:"Pulang ke hotel",d:"Yang masih mau lanjut bisa pindah ke Opsi 2 untuk nightlife.",q:HOTEL}
-  ]},
- {id:2,name:"Day-to-night party",vibe:"21+ nightlife",img:IMG.night,dur:"10.00 – 02.00",
-  summary:"Brunch, Atlas Beach Club siang, sunset & dinner di Berawa, malam lanjut Vault atau Atlas Super Club.",
-  highlights:["Atlas Beach Club","Sunset Berawa","Vault Canggu","Atlas Super Club"],
-  transport:"Siang pakai mobil + driver; malam paling aman pakai Grab/Gojek atau driver standby. Jangan menyetir setelah minum.",
-  stops:[
-   {t:"10.00",h:"Late brunch di The Lawn Canggu",d:"Kafe santai tepi pantai untuk sarapan lambat sebelum ke beach club.",q:"The Lawn Canggu"},
-   {t:"12.00",h:"Atlas Beach Club",d:"Beach club besar dengan kolam, DJ, dan suasana ramai. Pesan daybed/meja lebih awal untuk grup 7 orang.",q:"Atlas Beach Club Bali",tip:"Cek ketentuan minimum spend & event siang hari."},
-   {t:"17.30",h:"Sunset & istirahat",d:"Duduk-duduk menikmati sunset sambil istirahat sebelum malam.",q:"Berawa Beach Canggu"},
-   {t:"19.30",h:"Dinner di area Berawa/Canggu",d:"Makan malam sebelum nightlife; pilih resto sesuai selera grup.",q:"Restoran Berawa Canggu"},
-   {t:"21.30",h:"Opsi A: Vault",d:"Opsi nightclub di area Canggu/Berawa. Cek event dan dress code.",q:"Vault Canggu Bali",tip:"21+, bawa identitas, cek aturan masuk."},
-   {t:"22.30",h:"Opsi B: Atlas Super Club",d:"Venue besar dengan nightlife; cek jadwal DJ dan tiket sebelum berangkat.",q:"Atlas Super Club Bali",tip:"Siapkan transport pulang. Non-party crew bisa pulang lebih awal."},
-   {t:"Kapan saja",h:"Family & non-party crew pulang",d:"Sepakati titik pisah & jam jemput agar semua aman. Pakai Grab/Gojek untuk pulang ke hotel.",q:HOTEL,move:true}
-  ]}
- ]},
-{n:5,title:"Brunch & homebound",area:"One last Bali morning",img:IMG.brunch,
- intro:"Agenda ringan buat oleh-oleh dan brunch. Jam berangkat ke bandara mengikuti jadwal pesawat pulang — selalu sisakan buffer.",
- options:[
- {id:1,name:"Oleh-oleh Kuta/Tuban",vibe:"Hemat waktu, dekat bandara",img:IMG.brunch,dur:"08.00 – ke bandara",
-  summary:"Sarapan, check-out, belanja oleh-oleh di Tuban/Kuta yang dekat bandara, lalu langsung ke bandara.",
-  highlights:["Krisna Oleh-oleh","Joger (opsional)","Dekat bandara"],
-  transport:"1 Hiace/van pre-book atau 2 GrabCar/GoCar ke bandara. Pesan lebih awal untuk hari pulang.",
-  stops:[
-   {t:"08.00",h:"Sarapan & packing",d:"Pastikan tidak ada barang tertinggal: charger, dokumen, kacamata.",q:HOTEL},
-   {t:"10.00",h:"Check-out hotel",d:"Titip koper di mobil atau lobi jika flight masih sore.",q:HOTEL},
-   {t:"10.45",h:"Krisna Oleh-oleh (Tuban)",d:"Pusat oleh-oleh khas Bali: kaos, makanan, pie susu, kopi, dan lainnya.",q:"Krisna Oleh Oleh Khas Bali Tuban"},
-   {t:"12.00",h:"Makan siang terakhir",d:"Cari resto di area Kuta/Tuban yang dekat bandara.",q:"Restoran Kuta Bali dekat bandara"},
-   {t:"13.00",h:"Opsional: Joger Bali",d:"Toko kaos dan souvenir dengan kata-kata nyeleneh. Kalau flight sore, bisa disambung.",q:"Joger Bali Kuta"},
-   {t:"—",h:"Menuju bandara",d:"Berangkat minimal 3 jam sebelum jadwal flight (macet dan antrean check-in).",q:AIRPORT,move:true,tip:"Isi jam keberangkatan di sini setelah tiket pulang fix."}
-  ]},
- {id:2,name:"Sanur slow morning",vibe:"Santai & scenic",img:IMG.coast,dur:"07.00 – ke bandara",
-  summary:"Check-out pagi, jalan di Pantai Sanur, sarapan Mak Beng, oleh-oleh Krisna Sanur, lalu ke bandara.",
-  highlights:["Pantai Sanur","Warung Mak Beng","Krisna Sanur"],
-  transport:"Mobil + driver untuk rute Seminyak → Sanur → bandara. Sanur ±25 menit dari bandara.",
-  stops:[
-   {t:"07.00",h:"Sarapan & check-out",d:"Letakkan koper di mobil agar langsung jalan dari Sanur ke bandara.",q:HOTEL},
-   {t:"08.30",h:"Jalan pagi di Pantai Sanur",d:"Pantai tenang dengan jalur pejalan kaki, kafe, dan air dangkal. Pas untuk foto terakhir.",q:"Pantai Sanur Bali"},
-   {t:"10.00",h:"Makan di Warung Mak Beng",d:"Warung legendaris dengan menu ikan goreng dan sup ikan. Jam buka bisa berubah — cek dulu.",q:"Warung Mak Beng Sanur",tip:"Menu terbatas dan bisa antre; cek kapasitas untuk 7 orang."},
-   {t:"11.15",h:"Krisna Oleh-oleh Sanur",d:"Belanja oleh-oleh terakhir dengan waktu tersisa.",q:"Krisna Oleh Oleh Sanur Bali"},
-   {t:"12.30",h:"Menuju bandara",d:"Sesuaikan dengan jam flight pulang; sisakan buffer macet.",q:AIRPORT,move:true,tip:"Isi jam keberangkatan di sini setelah tiket pulang fix."}
-  ]}
+ O(1,"FINNS Beach Club day","beach","FINNS day (fav!)",IMG.club,"09.30 – 22.00","Brunch di Canggu, seharian di FINNS Beach Club, sunset, dinner Berawa, pulang malam.",["FINNS Beach Club","Brunch Canggu","Sunset Berawa"],
+  "Mobil + driver (van atau 2 mobil). Legian → Berawa ±30–45 menit; sore macet.",
+  [1,"Canggu padat di sore hari; motor gesit, tapi hujan dan malam hari. Boleh pakai ojol motor satu arah."],
+  [
+   S("09.30","Brunch di Crate Cafe Canggu","Kafe populer; datang awal.","Crate Cafe Canggu","Antre dulu untuk 7 orang."),
+   S("11.30","FINNS Beach Club","Beach club dengan kolam, daybed, dan view laut. Cek minimum spend, tiket, dan aturan di venue.","FINNS Beach Club Bali","Reservasi daybed untuk 7 orang."),
+   S("15.30","Santai di kolam / daybed","Lanjut berenang dan ngobrol.","FINNS Beach Club Bali"),
+   S("17.45","Sunset","Duduk di tepi pantai sambil nunggu matahari terbenam.","Berawa Beach Canggu"),
+   S("19.00","Dinner di Berawa/Canggu","Pilih resto sesuai selera.","Restoran Berawa Canggu"),
+   S("21.30","Balik hotel & packing","Packing malam ini; berangkat ke bandara 04.15.",HOTEL,"Target tidur sebelum 00.00.",true)
+  ],{curfew:"Balik hotel sebelum 23.00"}),
+ O(2,"FINNS Recreation Club","beach","FINNS, versi rekreasi",IMG.night,"10.00 – 22.00","Kunjungi FINNS Recreation Club di Canggu untuk kolam, resto, dan fasilitas rekreasi, lalu sunset di Echo Beach.",["FINNS Recreation Club","Echo Beach"],
+  "Mobil + driver. Legian → Canggu ±30–45 menit.",
+  [1,"Sama seperti opsi 1: bisa pakai motor, tapi kena macet sore."],
+  [
+   S("10.30","FINNS Recreation Club","Kompleks hiburan dan kolam; cek fasilitas, tiket, dan jam buka di venue.","FINNS Recreation Club Bali","Fasilitas bisa berubah; cek sebelum datang."),
+   S("14.00","Makan siang di area Canggu","","Restoran Canggu Bali"),
+   S("16.00","Santai di pantai Canggu","","Batu Bolong Beach Canggu"),
+   S("18.00","Sunset di Echo Beach","Banyak bar dan warung tepi pantai.","Echo Beach Canggu"),
+   S("20.30","Dinner","","Restoran Echo Beach Canggu"),
+   S("21.45","Balik hotel & packing","",HOTEL,null,true)
+  ],{curfew:"Balik hotel sebelum 23.00"}),
+ O(3,"Mirip FINNS: Atlas & La Brisa","beach","Beach club hopping",IMG.club,"11.00 – 22.30","Atlas Beach Club siang, lalu geser ke La Brisa untuk sunset.",["Atlas Beach Club","La Brisa","Echo Beach"],
+  "Mobil + driver. Berawa ↔ Echo Beach ±10–20 menit.",
+  [1,"Dua titik berdekatan; motor enak, tapi cek hujan dan lahan parkir."],
+  [
+   S("11.00","Atlas Beach Club","Beach club besar dengan kolam dan DJ. Cek minimum spend dan aturan masuk.","Atlas Beach Club Bali","Reservasi daybed."),
+   S("15.30","La Brisa Bali","Beach club bergaya rustic di Echo Beach.","La Brisa Bali Canggu"),
+   S("17.45","Sunset di La Brisa/Echo Beach","","Echo Beach Canggu"),
+   S("19.45","Dinner di Canggu","","Restoran Canggu Bali"),
+   S("21.30","Balik hotel & packing","",HOTEL,null,true)
+  ],{curfew:"Balik hotel sebelum 23.00"}),
+ O(4,"Seminyak beach club: Potato Head, Mrs Sippy, KU DE TA","beach","Seminyak beach club",IMG.resort,"11.00 – 23.00","Hopping di Seminyak: kolam di Mrs Sippy, sunset di Potato Head atau KU DE TA, lalu dinner.",["Mrs Sippy","Potato Head","KU DE TA"],
+  "Hotel → Seminyak 10–25 menit. 2 Grab atau van; bisa pindah antar club dengan Grab.",
+  [2,"Seminyak dekat dari Legian; motor atau GoRide cocok siang hari."],
+  [
+   S("11.00","Mrs Sippy","Pool club di Seminyak/Petitenget. Cek tiket dan minimum spend.","Mrs Sippy Bali"),
+   S("15.30","Potato Head Beach Club","Salah satu beach club paling terkenal di Seminyak.","Potato Head Beach Club Bali"),
+   S("18.00","Sunset di KU DE TA","Alternatif sunset dengan suasana mewah. Pilih salah satu sesuai selera dan budget.","KU DE TA Bali"),
+   S("20.00","Dinner di Seminyak","","Merah Putih Restaurant Seminyak"),
+   S("22.00","Balik hotel & packing","",HOTEL,null,true)
+  ],{curfew:"Balik hotel sebelum 23.30"}),
+ O(5,"Tanah Lot sunset & Echo Beach","fam","Santai ramah keluarga",IMG.coast,"13.00 – 21.30","Makan siang, sunset di Tanah Lot, dinner di Echo Beach, pulang lebih awal.",["Tanah Lot","Echo Beach"],
+  "Mobil + driver. Legian → Tanah Lot ±50–60 menit; macet sore.",
+  [1,"Jarak cukup jauh dan sore hari ramai; motor boleh tapi capek. Mobil lebih nyaman."],
+  [
+   S("13.30","Makan siang di Canggu","","Restoran Canggu Bali"),
+   S("15.00","Menuju Tanah Lot","","Tanah Lot Temple Bali"),
+   S("16.30","Tanah Lot Temple","Pura di atas batu karang; sunset terbaik di Bali.","Tanah Lot Temple Bali","Air pasang bisa menutup akses; ikuti petugas."),
+   S("19.00","Dinner di Echo Beach","","Echo Beach Canggu"),
+   S("21.00","Balik hotel & packing","",HOTEL,null,true)
+  ],{curfew:"Balik hotel sebelum 22.00"}),
+ O(6,"Legian–Seminyak night out","party","Party malam terakhir",IMG.night,"17.00 – 01.00","Sunset, dinner, lalu Sky Garden dan La Favela. Malam terakhir, tapi hari berikutnya pulang pagi.",["Sky Garden","La Favela","Nightlife"],
+  "Pakai Grab mobil untuk berangkat dan pulang; jangan menyetir setelah minum.",
+  [0,"Tidak disarankan: malam + minum + motor, apalagi besok penerbangan pagi."],
+  [
+   S("17.00","Sunset di Legian/Seminyak","","Pantai Legian Bali"),
+   S("19.00","Dinner","","Jalan Kayu Aya Seminyak"),
+   S("21.30","Sky Garden Bali","Klub multi-lantai di Legian. 21+; cek event, dress code, harga.","Sky Garden Bali Legian"),
+   S("23.15","La Favela","Bar/club di Seminyak; pindah kalau masih semangat.","La Favela Bali"),
+   S("00.45","Pulang ke hotel & packing","Pastikan koper sudah beres sebelum keluar.",HOTEL,"Alarm bangun 03.45.",true)
+  ],{curfew:"Pulang paling lambat 01.00",warn:"Flight Senin 07.00 → keluar hotel ±04.15. Paling aman: packing selesai sebelum keluar dan pulang paling lambat 01.00. Pastikan Grab sudah dipesan (Advance Booking) untuk dini hari."}),
+ O(7,"Oleh-oleh, spa & santai","chill","Last-day chill",IMG.brunch,"10.00 – 21.30","Karena tidak ada Day 5: belanja oleh-oleh di Tuban/Kuta, pijat, sunset terakhir, dan dinner perpisahan.",["Krisna Oleh-oleh","Joger","Spa","Dinner perpisahan"],
+  "Mobil/van atau 2 GrabCar; jarak antar titik dekat (Kuta–Tuban–Legian).",
+  [2,"Jarak sangat dekat, tapi barang belanjaan banyak; motor cocok kalau belanja sedikit, kalau banyak pakai mobil."],
+  [
+   S("10.00","Krisna Oleh-oleh (Tuban)","Pusat oleh-oleh: kaos, makanan, pie susu, kopi.","Krisna Oleh Oleh Khas Bali Tuban"),
+   S("12.00","Makan siang","","Restoran Kuta Bali"),
+   S("13.30","Joger Bali","Toko kaos dan souvenir dengan kata-kata nyeleneh.","Joger Bali Kuta"),
+   S("15.00","Pijat / spa di Legian","Booking untuk grup.","Spa Legian Bali"),
+   S("17.45","Sunset terakhir di Pantai Legian","","Pantai Legian Bali"),
+   S("19.30","Dinner perpisahan","Pilih resto favorit grup.","Jalan Legian Kuta Bali"),
+   S("21.30","Packing & tidur","Packing semua; bagasi 15 kg per orang di tiket pergi (cek tiket pulang). Alarm 03.45.",HOTEL,null,true)
+  ],{curfew:"Tidur sebelum 23.00"})
  ]}
 ];
 
-/* transport providers (harga indikatif dari hasil pencarian, bukan penawaran resmi) */
-const TRANSPORT=[
- {badge:"REKOMENDASI GRUP 7 ORANG",rec:true,name:"Mobil + driver (Hiace/van atau 2 mobil)",price:"± Rp1,5 jt / 10 jam (minivan)",
-  desc:"Paling praktis untuk 7 orang + koper. 1 Innova tidak cukup untuk 7 orang bawa bagasi, jadi pilih Hiace/van (±10 seat) atau 2 mobil (mis. Innova + Avanza). Harga bervariasi sesuai musim dan area; overtime umumnya dihitung per jam.",
-  links:[["KKday – charter + driver","https://www.kkday.com/en-my/product/536710"],["Traveloka – Innova + driver","https://www.traveloka.com/en-en/activities/indonesia/product/4674690068575"],["tiket.com – sewa mobil Bali","https://www.tiket.com/sewa-mobil/daerah/bali"],["Vendor lokal (WA)","https://wa.me/6281803893550"]]},
- {badge:"BANDARA",name:"Transfer bandara pre-book",price:"mulai ±Rp300 rb+ / mobil",
-  desc:"Driver menjemput dengan papan nama di bandara. Cocok kalau tiba dengan banyak koper. Konfirmasi titik jemput, nomor kendaraan, dan harga sebelum berangkat.",
-  links:[["Klook – airport transfer","https://www.klook.com/en-MY/activity/794-airport-transfers-bali"],["Traveloka – transfer bandara","https://traveloka.com/en-id/airport-transfer/to/bali"],["Blacklane","https://www.blacklane.com/en/airport-transfer-bali"]]},
- {badge:"APLIKASI",name:"Grab / Gojek (ojol mobil)",price:"± Rp100–250 rb bandara → Seminyak/Kuta",
-  desc:"Tarif terlihat di aplikasi dan bisa langsung dipesan. Untuk 7 orang perlu pesan 2 mobil sekaligus. Di bandara ada lounge/titik jemput khusus; ikuti papan petunjuk resmi.",
-  links:[["Grab – titik jemput DPS","https://grab.com/global/airport-rides/i-gusti-ngurah-rai-international-airport"],["Grab","https://www.grab.com/id/"],["Gojek","https://www.gojek.com/"]]},
- {badge:"TAKSI",name:"Taksi resmi (Bluebird / koperasi bandara)",price:"argo / tarif counter",
-  desc:"Taksi resmi bandara dioperasikan koperasi di counter kedatangan. Bluebird juga tersedia lewat aplikasi di Bali. Pastikan argo nyala atau tarif disepakati sebelum jalan.",
-  links:[["Bluebird","https://www.bluebirdgroup.com/"],["Panduan transfer bandara (Wego)","https://blog.wego.com/bali-airport-transfer/"]]},
- {badge:"TIDAK DISARANKAN UNTUK GRUP",name:"Sewa motor",price:"± Rp60–150 rb / hari",
-  desc:"Murah dan fleksibel, tapi butuh SIM C + International Driving Permit (IDP) dan lalu lintas Bali cukup padat. Kurang cocok untuk grup campur keluarga & kantor, apalagi bawa koper.",
-  links:[["Klook – sewa motor","https://www.klook.com/activity/24991-bali-scooter-rental"],["Panduan sewa motor (bali.com)","https://bali.com/bali/travel-guide/transportation-guide/renting-scooter-motorbike/"]]},
- {badge:"OPSI SELF-DRIVE",name:"Sewa mobil lepas kunci",price:"± Rp250–600 rb / hari",
-  desc:"Lebih murah, tapi harus ada yang siap menyetir di lalu lintas Bali (setir kanan, jalan sempit, macet). Parkir di beach club/objek wisata juga bisa terbatas.",
-  links:[["tiket.com – sewa mobil Bali","https://www.tiket.com/sewa-mobil/daerah/bali"]]}
+const PULANG=[
+ S("03.45","Bangun & final check","Pastikan semua barang masuk: charger, dokumen, KTP. Check-out lewat early departure; konfirmasi dengan hotel sebelumnya.",HOTEL),
+ S("04.15","Berangkat ke bandara","Legian → Ngurah Rai sekitar 20–30 menit pada jam sepi. Pesan Grab lewat Advance Booking, atau transfer pre-book, dan konfirmasi sehari sebelumnya.","Grab Lounge Bandara Ngurah Rai Bali","Jangan mengandalkan Grab real-time di jam 04.00; bisa susah dapat driver."),
+ S("04.45","Tiba di bandara","Terminal tergantung maskapai; cek di tiket pulang. Ambil boarding pass dan titip bagasi.",AIRPORT),
+ S("06.00","Check-in ditutup","Menurut ketentuan tiket pergi, check-in ditutup 60 menit sebelum keberangkatan; cek aturan maskapai pulang."),
+ S("06.15","Boarding gate dibuka","Gate biasanya dibuka sekitar 45 menit sebelum berangkat. Cek layar informasi."),
+ S("07.00","Take off Bali → Jakarta","Asumsi: penerbangan pulang Senin 14 Des pukul 07.00 WITA. Isi nomor penerbangan di sini setelah dikonfirmasi.",null)
 ];
 
+/* transport providers (harga indikatif dari hasil pencarian) */
+const TRANSPORT=[
+ {type:"car",badge:"REKOMENDASI GRUP 7 ORANG",rec:true,name:"Mobil + driver (Hiace/van atau 2 mobil)",price:"± Rp1,5 jt / 10 jam (minivan)",
+  desc:"Paling praktis untuk 7 orang + koper. Satu Innova tidak cukup untuk 7 orang dengan bagasi, jadi pilih Hiace/van (±10 seat) atau 2 mobil. Harga bervariasi sesuai musim; overtime biasanya per jam.",
+  links:[["KKday – charter + driver","https://www.kkday.com/en-my/product/536710"],["Traveloka – Innova + driver","https://www.traveloka.com/en-en/activities/indonesia/product/4674690068575"],["tiket.com – sewa mobil Bali","https://www.tiket.com/sewa-mobil/daerah/bali"],["Vendor lokal (WA)","https://wa.me/6281803893550"]]},
+ {type:"car",badge:"BANDARA",name:"Transfer bandara pre-book",price:"mulai ±Rp300 rb+ / mobil",
+  desc:"Driver menjemput dengan papan nama. Cocok untuk kedatangan dengan banyak koper dan untuk berangkat 04.15 di hari pulang.",
+  links:[["Klook – airport transfer","https://www.klook.com/en-MY/activity/794-airport-transfers-bali"],["Traveloka – transfer bandara","https://traveloka.com/en-id/airport-transfer/to/bali"],["Blacklane","https://www.blacklane.com/en/airport-transfer-bali"]]},
+ {type:"car",badge:"APLIKASI",name:"Grab / Gojek (ojol mobil)",price:"± Rp100–250 rb bandara → area Kuta/Legian/Seminyak",
+  desc:"Tarif terlihat di aplikasi. Untuk 7 orang pesan 2 mobil sekaligus. Di bandara ada lounge/titik jemput khusus; ikuti papan petunjuk resmi.",
+  links:[["Grab – titik jemput DPS","https://grab.com/global/airport-rides/i-gusti-ngurah-rai-international-airport"],["Grab","https://www.grab.com/id/"],["Gojek","https://www.gojek.com/"]]},
+ {type:"car",badge:"TAKSI",name:"Taksi resmi (Bluebird / koperasi bandara)",price:"argo / tarif counter",
+  desc:"Taksi resmi bandara dioperasikan koperasi di counter kedatangan. Pastikan argo nyala atau tarif disepakati sebelum jalan.",
+  links:[["Bluebird","https://www.bluebirdgroup.com/"],["Panduan transfer bandara (Wego)","https://blog.wego.com/bali-airport-transfer/"]]},
+ {type:"car",badge:"SELF-DRIVE",name:"Sewa mobil lepas kunci",price:"± Rp250–600 rb / hari",
+  desc:"Lebih murah, tapi harus ada yang siap menyetir di lalu lintas Bali (setir kanan, jalan sempit, macet). Parkir di beach club bisa terbatas.",
+  links:[["tiket.com – sewa mobil Bali","https://www.tiket.com/sewa-mobil/daerah/bali"]]},
+ {type:"bike",badge:"REKOMENDASI MOTOR",rec:true,name:"Sewa motor (scooter)",price:"± Rp60–150 rb / hari (NMAX ±Rp130–150 rb)",
+  desc:"Fleksibel dan murah untuk jarak dekat (Legian–Kuta–Seminyak–Canggu). Biasanya helm disediakan; bensin bayar sendiri. Untuk 7 orang: sekitar 4 motor kalau berboncengan, atau 7 motor. Butuh SIM C dan, untuk turis asing, IDP; bawa STNK dari penyewa.",
+  links:[["Klook – sewa motor","https://www.klook.com/activity/24991-bali-scooter-rental"],["Pelago – motor + antar ke hotel","https://pelago.com/activity/pqags-scooter-motorbike-rental-delivery-bali"],["Bikes Booking","https://bikesbooking.com/"],["Panduan sewa motor (bali.com)","https://bali.com/bali/travel-guide/transportation-guide/renting-scooter-motorbike/"]]},
+ {type:"bike",badge:"OJOL MOTOR",name:"GoRide / GrabBike",price:"tarif di aplikasi",
+  desc:"Ojek online per orang: tidak perlu sewa atau bawa SIM. Pilihan terbaik untuk jarak pendek di malam hari. Untuk 7 orang perlu pesan 7 motor. Beberapa area punya aturan titik jemput sendiri; cek di aplikasi.",
+  links:[["Grab","https://www.grab.com/id/"],["Gojek","https://www.gojek.com/"],["Info GrabBike di Bali","https://www.grab.com/id/en/press/others/grabbike-dan-grabexpress-kini-hadir-di-bali/"],["Panduan ojol Bali","https://baliuntold.com/getting-around/online-taxis-grab-and-gojek/"]]}
+];
 const PICKUPS=[
  ["Grab Lounge – Bandara Ngurah Rai","Grab Lounge Bandara Ngurah Rai Bali"],
- ["Bandara Ngurah Rai (DPS)",AIRPORT],
- ["Area hotel (Seminyak)",HOTEL]
+ ["Terminal domestik Ngurah Rai (DPS)",AIRPORT_ARR],
+ ["Hotel: "+HOTEL_NAME,HOTEL]
 ];
+const TOTAL_OPTS=DAYS.reduce((a,d)=>a+d.options.length,0);
 
 /* ============ RENDER ============ */
 const $app=document.getElementById("app");
 const tag=a=>a.map(x=>`<span class="tag">${esc(x)}</span>`).join("");
 const dayOf=n=>DAYS.find(d=>d.n===n);
+const RATE=["⛔ Tidak disarankan","⚠️ Bisa, tapi capek","👍 Cocok"];
+const linkBtn=(l,cls)=>`<a class="btn ${cls||""}" target="_blank" rel="noopener" href="${l[1]}">${esc(l[0])} ↗</a>`;
+const stopsHtml=st=>st.map(s=>`
+    <div class="stop">
+     <div class="tm">${esc(s.t)}</div><div class="rail"></div>
+     <div class="card${s.move?" move":""}">
+      <h4>${esc(s.h)}</h4>
+      ${s.d?`<p>${esc(s.d)}</p>`:""}
+      ${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
+      ${s.q?`<a class="btn map" target="_blank" rel="noopener" href="${maps(s.q)}">📍 Buka di Google Maps</a>`:""}
+     </div>
+    </div>`).join("");
 
 function home(){
   $app.innerHTML=`
   <header class="hero"><div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">A little escape • Bali • 5 days 4 nights</div>
+      <div class="eyebrow">A little escape • Bali • 10–14 Des 2026</div>
       <h1>BALI,<br>HERE WE<br>COME.</h1>
-      <p>Tujuh orang, satu pulau, banyak cerita. Tiap hari ada dua pilihan rute — klik, pilih yang paling cocok, dan lihat jadwal detail plus link Google Maps tiap lokasi.</p>
-      <div class="pills"><span class="pill">✈ Jakarta → Bali · 12.00</span><span class="pill">7 people</span><span class="pill">Family + office crew</span></div>
+      <p>Tujuh orang, satu pulau. Tiap hari ada banyak pilihan rute: klik, pilih yang paling cocok, lihat jadwal detail, link Google Maps tiap lokasi, dan opsi transport mobil atau motor.</p>
+      <div class="pills"><span class="pill">✈ AirAsia QZ814 · Kam 10 Des · 12.50</span><span class="pill">🏨 ${esc(HOTEL_NAME)}</span><span class="pill">7 people</span></div>
       <a class="cta" href="#/day/1">Mulai pilih rute →</a>
     </div>
     <div class="heroimg"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=700&q=85" alt="Bali coastline"></div>
   </div></header>
   <div class="wrap"><div class="stats">
-    <div class="stat"><b>05</b><span>DAYS / 4 NIGHTS</span></div><div class="stat"><b>07</b><span>TRAVEL BUDDIES</span></div><div class="stat"><b>10</b><span>OPSI RUTE (2 / HARI)</span></div><div class="stat"><b>∞</b><span>PHOTO MOMENTS</span></div>
+    <div class="stat"><b>05</b><span>DAYS / 4 NIGHTS</span></div><div class="stat"><b>07</b><span>TRAVEL BUDDIES</span></div><div class="stat"><b>${String(TOTAL_OPTS).padStart(2,"0")}</b><span>OPSI RUTE</span></div><div class="stat"><b>∞</b><span>PHOTO MOMENTS</span></div>
   </div></div>
+  <section style="padding-bottom:20px"><div class="wrap">
+    <div class="flight">
+      <div class="fl-head"><span class="kicker">Penerbangan pergi · tiket sudah fix</span><span class="tag">AirAsia QZ814</span></div>
+      <div class="fl-row">
+        <div><b>12.50</b><small>Kamis 10 Des 2026 · CGK Terminal 2</small></div>
+        <div class="fl-line"><i></i><span>✈</span><i></i></div>
+        <div><b>15.40</b><small>Kamis 10 Des 2026 · DPS Terminal D (WITA)</small></div>
+      </div>
+      <div class="fl-notes"><span>🧳 15 kg / penumpang</span><span>🕐 Check-in tutup 60 mnt sebelum</span><span>🚪 Gate buka 45 mnt sebelum</span><span>🪪 Nama = KTP</span></div>
+      <div class="fl-notes" style="margin-top:6px"><span>🏠 Pulang: Senin 14 Des · 07.00 (asumsi pagi) — lihat <a href="#/pulang" style="color:var(--teal);font-weight:700">jadwal hari pulang</a></span></div>
+    </div>
+  </div></section>
   <section><div class="wrap">
-    <div class="section-top"><div><div class="kicker">The route / day by day</div><h2>Five days.<br>Pick your mood.</h2></div><p class="lead">Base menginap disarankan di Seminyak agar akses bandara, Canggu, Kuta, dan Ubud relatif praktis. Waktu tempuh sangat tergantung traffic. Klik opsi untuk melihat jadwal detail.</p></div>
+    <div class="section-top"><div><div class="kicker">The route / day by day</div><h2>Four days.<br>Pick your mood.</h2></div><p class="lead">Base: ${esc(HOTEL_NAME)}. Waktu tempuh bergantung traffic, dan Desember umumnya musim hujan. Klik hari untuk melihat semua opsi, atau langsung pilih opsi favoritmu.</p></div>
     <div class="days">
     ${DAYS.map(d=>`
       <article class="day">
-        <a class="photo" href="#/day/${d.n}"><img src="${d.img}" alt="${esc(d.title)}" loading="lazy"><span class="daynum">DAY 0${d.n}</span><span class="photo-label">${esc(d.area)}</span></a>
+        <a class="photo" href="#/day/${d.n}"><img src="${d.img}" alt="${esc(d.title)}" loading="lazy"><span class="daynum">DAY 0${d.n} · ${esc(d.date)}</span><span class="photo-label">${esc(d.area)}</span></a>
         <div class="daybody">
           <h3>${esc(d.title)}</h3>
           <p>${esc(d.intro)}</p>
           <div class="optchips">
-          ${d.options.map(o=>`<a class="optchip" href="#/day/${d.n}/${o.id}"><i>${o.id}</i><span><b>${esc(o.name)}</b><small>${esc(o.vibe)} · ${esc(o.dur)}</small></span><em>→</em></a>`).join("")}
+          ${d.options.slice(0,3).map(o=>`<a class="optchip" href="#/day/${d.n}/${o.id}"><i>${o.id}</i><span><b>${esc(o.name)}</b><small>${esc(CAT[o.cat])} · ${esc(o.dur)}</small></span><em>→</em></a>`).join("")}
+          <a class="optchip more" href="#/day/${d.n}"><i>+</i><span><b>Lihat semua ${d.options.length} opsi</b><small>${esc(d.options.slice(3).map(o=>o.name).join(" · "))}</small></span><em>→</em></a>
           </div>
         </div>
       </article>`).join("")}
+      <article class="day">
+        <a class="photo" href="#/pulang"><img src="${IMG.brunch}" alt="Hari pulang" loading="lazy"><span class="daynum">DAY 05 · Senin, 14 Des</span><span class="photo-label">Pulang · 07.00</span></a>
+        <div class="daybody">
+          <h3>Hari pulang</h3>
+          <p>Day 5 tidak ada agenda wisata. Berangkat ke bandara sekitar 04.15 untuk penerbangan 07.00. Cek jadwal detail dan tips.</p>
+          <div class="optchips"><a class="optchip" href="#/pulang"><i>✈</i><span><b>Jadwal hari pulang</b><small>04.15 berangkat · 07.00 terbang</small></span><em>→</em></a></div>
+        </div>
+      </article>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-top:18px">*Jam tiba hari pertama hanya estimasi; sesuaikan dengan tiket. Bali memakai WITA (+1 jam dari Jakarta).</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:18px">Bali memakai WITA (+1 jam dari Jakarta). Jam acara adalah estimasi; cek ulang ke venue.</p>
   </div></section>
   <section style="background:#e9e5d9"><div class="wrap">
-    <div class="section-top"><div><div class="kicker">Getting around</div><h2>Transport,<br>sudah dipetakan.</h2></div><p class="lead">Untuk 7 orang, mobil + driver adalah pilihan paling praktis. Lihat perbandingan Hiace, ojol, taksi, sampai sewa motor lengkap dengan link pesan.</p></div>
+    <div class="section-top"><div><div class="kicker">Getting around</div><h2>Mobil atau motor,<br>dua-duanya ada.</h2></div><p class="lead">Mobil + driver paling nyaman untuk 7 orang, motor atau ojol motor cocok untuk jarak dekat. Lihat opsi sewa, harga indikatif, dan link pesan.</p></div>
     <a class="btn solid" href="#/transport">Lihat opsi transport →</a>
   </div></section>
   ${budgetSection()}`;
 }
 
 function budgetSection(){
-  return `<section class="budget" id="budget"><div class="wrap"><div class="section-top"><div><div class="kicker">Money talk / rough estimate</div><h2>Budget, without<br>the guesswork.</h2></div><p class="lead">Estimasi kasar per orang untuk 5H4M. Harga aktual bergantung tanggal, tiket pesawat, tipe kamar, pilihan makan, dan intensitas nightlife.</p></div>
+  return `<section class="budget" id="budget"><div class="wrap"><div class="section-top"><div><div class="kicker">Money talk / rough estimate</div><h2>Budget, without<br>the guesswork.</h2></div><p class="lead">Estimasi kasar per orang untuk 5H4M. Harga aktual bergantung tiket pulang, tipe kamar, pilihan makan, dan intensitas nightlife/beach club.</p></div>
   <div class="budgetgrid">
-   <div class="budgetcard"><div class="kicker">01 / Core</div><h3>Trip essentials</h3><div class="price">Rp3,5–6,7 jt</div><p>Pesawat PP, penginapan 4 malam, dan transport lokal (mobil + driver dibagi 7 orang). Contoh: 3 hari full charter minivan ± Rp4,5 jt ÷ 7 ≈ Rp650 rb/orang, belum termasuk transfer bandara.</p></div>
+   <div class="budgetcard"><div class="kicker">01 / Core</div><h3>Trip essentials</h3><div class="price">Rp3,5–6,7 jt</div><p>Pesawat PP, penginapan 4 malam, dan transport lokal. Contoh: 3 hari charter minivan ± Rp4,5 jt ÷ 7 ≈ Rp650 rb/orang, belum termasuk transfer bandara. Motor ±Rp60–150 rb/hari per unit.</p></div>
    <div class="budgetcard"><div class="kicker">02 / Experience</div><h3>Food & activities</h3><div class="price">Rp2,2–5,2 jt+</div><p>Makan, tiket atraksi, beach club, dan nightlife. Bisa lebih tinggi jika pilih daybed atau event premium.</p></div>
    <div class="budgetcard total"><div class="kicker" style="color:#c9e8dc">03 / Group estimate</div><h3>All-in rough range</h3><div class="price">Rp5,7–11,9 jt+</div><p>Per orang. Untuk 7 orang: sekitar Rp39,9–83,3 juta+, belum termasuk belanja pribadi dan upgrade.</p></div>
   </div></div></section>`;
 }
-
 function budgetPage(){
   $app.innerHTML=`<div class="wrap"><div class="pagehead"><div class="crumbs"><a href="#/">Home</a> / Budget</div></div></div>${budgetSection()}`;
 }
@@ -512,29 +728,34 @@ function budgetPage(){
 function dayPage(n){
   const d=dayOf(n);if(!d)return notFound();
   const prev=dayOf(n-1),next=dayOf(n+1);
+  const cats=[...new Set(d.options.map(o=>o.cat))];
   $app.innerHTML=`<div class="wrap">
    <div class="pagehead">
     <div class="crumbs"><a href="#/">Home</a> / <span>Day ${n}</span></div>
-    <div class="kicker" style="margin-top:20px">DAY 0${n} · ${esc(d.area)}</div>
-    <h1>${esc(d.title)}</h1><p class="lead">${esc(d.intro)}</p>
+    <div class="kicker" style="margin-top:20px">DAY 0${n} · ${esc(d.date)} · ${esc(d.area)}</div>
+    <h1>${esc(d.title)}</h1><p class="lead" style="max-width:700px">${esc(d.intro)}</p>
    </div>
-   <div class="banner"><img src="${d.img}" alt="${esc(d.title)}"><span>Pilih salah satu opsi di bawah</span></div>
-   <div class="optgrid">
+   <div class="banner"><img src="${d.img}" alt="${esc(d.title)}"><span>${d.options.length} opsi · pilih salah satu</span></div>
+   <div class="fchips" id="fchips">
+     <button class="fchip on" data-f="all">Semua (${d.options.length})</button>
+     ${cats.map(c=>`<button class="fchip" data-f="${c}">${esc(CAT[c])} (${d.options.filter(o=>o.cat===c).length})</button>`).join("")}
+   </div>
+   <div class="optgrid" id="optgrid">
    ${d.options.map(o=>`
-    <article class="optcard">
-     <a class="photo" href="#/day/${n}/${o.id}"><img src="${o.img}" alt="${esc(o.name)}" loading="lazy"><span class="daynum">OPSI ${o.id}</span><span class="photo-label">${esc(o.vibe)}</span></a>
+    <article class="optcard" data-cat="${o.cat}">
+     <a class="photo" href="#/day/${n}/${o.id}"><img src="${o.img}" alt="${esc(o.name)}" loading="lazy"><span class="daynum">OPSI ${o.id} · ${esc(CAT[o.cat])}</span><span class="photo-label">${esc(o.vibe)}</span></a>
      <div class="daybody">
       <h3>${esc(o.name)}</h3>
       <p>${esc(o.summary)}</p>
       <div class="tags">${tag(o.highlights)}</div>
-      <ul><li>${esc(o.dur)}</li><li>${esc(o.transport)}</li></ul>
+      <ul><li>${esc(o.dur)}</li><li>🚗 ${esc(o.car)}</li><li>🏍 ${RATE[o.bike[0]]}</li>${o.curfew?`<li>🕐 ${esc(o.curfew)}</li>`:""}</ul>
       <a class="btn solid" style="align-self:flex-start;margin-top:auto" href="#/day/${n}/${o.id}">Pilih opsi ${o.id} →</a>
      </div>
     </article>`).join("")}
    </div>
    <div class="pager">
     ${prev?`<a class="btn" href="#/day/${prev.n}">← Day ${prev.n}: ${esc(prev.title)}</a>`:`<span></span>`}
-    ${next?`<a class="btn" href="#/day/${next.n}">Day ${next.n}: ${esc(next.title)} →</a>`:`<a class="btn" href="#/transport">Lihat transport →</a>`}
+    ${next?`<a class="btn" href="#/day/${next.n}">Day ${next.n}: ${esc(next.title)} →</a>`:`<a class="btn" href="#/pulang">Hari pulang →</a>`}
    </div>
   </div>`;
 }
@@ -542,77 +763,104 @@ function dayPage(n){
 function optionPage(n,m){
   const d=dayOf(n);const o=d&&d.options.find(x=>x.id===m);
   if(!o)return notFound();
-  const other=d.options.find(x=>x.id!==m);
+  const others=d.options.filter(x=>x.id!==m);
   const prev=dayOf(n-1),next=dayOf(n+1);
-  const routeStops=o.stops.map(s=>s.q).filter(Boolean);
+  const route=o.stops.filter(s=>s.q&&!/Soekarno|Grab Lounge/.test(s.q)).map(s=>s.q);
   $app.innerHTML=`<div class="wrap">
    <div class="pagehead">
     <div class="crumbs"><a href="#/">Home</a> / <a href="#/day/${n}">Day ${n}</a> / <span>Opsi ${m}</span></div>
-    <div class="kicker" style="margin-top:20px">DAY 0${n} · OPSI ${m} · ${esc(o.vibe)}</div>
-    <h1>${esc(o.name)}</h1><p class="lead">${esc(o.summary)}</p>
+    <div class="kicker" style="margin-top:20px">DAY 0${n} · ${esc(d.date)} · OPSI ${m} · ${esc(CAT[o.cat])}</div>
+    <h1>${esc(o.name)}</h1><p class="lead" style="max-width:700px">${esc(o.summary)}</p>
    </div>
    <div class="banner"><img src="${o.img}" alt="${esc(o.name)}"><span>${esc(d.area)}</span></div>
    <div class="metarow">
     <div class="meta"><small>Durasi</small><b>${esc(o.dur)}</b></div>
     <div class="meta"><small>Highlight</small><b>${esc(o.highlights.join(" · "))}</b></div>
-    <div class="meta"><small>Transport hari ini</small><b>${esc(o.transport)}</b></div>
+    <div class="meta"><small>${o.curfew?"Batas pulang":"Base"}</small><b>${esc(o.curfew||HOTEL_NAME)}</b></div>
+   </div>
+   ${o.warn?`<div class="note warn"><b>Catatan:</b> ${esc(o.warn)}</div>`:""}
+   ${n===4?`<div class="note warn"><b>Ingat:</b> pulang Senin 07.00, keluar hotel ±04.15. Kalau pilih opsi malam, packing dulu sebelum keluar.</div>`:""}
+   <div class="tbox">
+    <div class="tabs" id="ttabs"><button class="tab on" data-t="car">🚗 Mobil</button><button class="tab" data-t="bike">🏍 Motor</button></div>
+    <div class="tpanel on" data-p="car">
+      <p>${esc(o.car)}</p>
+      <div class="actions" style="margin:0">${[["Sewa mobil + driver (tiket.com)","https://www.tiket.com/sewa-mobil/daerah/bali"],["KKday charter","https://www.kkday.com/en-my/product/536710"],["Grab","https://www.grab.com/id/"],["Gojek","https://www.gojek.com/"]].map(l=>linkBtn(l)).join("")}</div>
+    </div>
+    <div class="tpanel" data-p="bike">
+      <p><b>${RATE[o.bike[0]]}.</b> ${esc(o.bike[1])}</p>
+      <p style="font-size:12px">Untuk 7 orang: ±4 motor berboncengan atau 7 ojol motor. Butuh SIM C (+ IDP untuk turis asing), helm, dan jas hujan di musim hujan.</p>
+      <div class="actions" style="margin:0">${[["Sewa motor (Klook)","https://www.klook.com/activity/24991-bali-scooter-rental"],["Motor antar ke hotel (Pelago)","https://pelago.com/activity/pqags-scooter-motorbike-rental-delivery-bali"],["GoRide","https://www.gojek.com/"],["GrabBike","https://www.grab.com/id/"]].map(l=>linkBtn(l)).join("")}<a class="btn" href="#/transport">Semua opsi transport →</a></div>
+    </div>
    </div>
    <div class="actions">
-    <a class="btn solid" target="_blank" rel="noopener" href="${dirs(routeStops)}">🗺 Buka rute hari ini di Google Maps</a>
-    <a class="btn" href="#/transport">🚗 Opsi transport & link pesan</a>
+    ${o.nr?"":`<a class="btn solid" target="_blank" rel="noopener" href="${dirs(route)}">🗺 Buka rute hari ini di Google Maps</a>`}
+    <a class="btn" href="#/transport">🚗🏍 Opsi transport & link pesan</a>
    </div>
-   <div class="tl">
-   ${o.stops.map(s=>`
-    <div class="stop">
-     <div class="tm">${esc(s.t)}</div><div class="rail"></div>
-     <div class="card${s.move?" move":""}">
-      <h4>${esc(s.h)}</h4>
-      <p>${esc(s.d)}</p>
-      ${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
-      ${s.q?`<a class="btn map" target="_blank" rel="noopener" href="${maps(s.q)}">📍 Buka di Google Maps</a>`:""}
-     </div>
-    </div>`).join("")}
-   </div>
-   ${n===1?`<div class="note"><b>Titik jemput di bandara:</b> ikuti papan resmi ke Grab/Gojek lounge atau counter taksi resmi. Hindari tawaran dari driver tak resmi di terminal. ${PICKUPS.map(p=>`<a style="color:#fff" target="_blank" rel="noopener" href="${maps(p[1])}">${esc(p[0])}</a>`).join(" · ")}</div>`:""}
-   ${n===4&&m===2?`<div class="note"><b>Heads-up nightlife:</b> cek event, batas usia, dress code, tiket, minimum spend, dan jam operasional langsung ke venue. Siapkan transport pulang; jangan menyetir setelah minum.</div>`:""}
+   <div class="tl">${stopsHtml(o.stops)}</div>
+   ${n===1?`<div class="note"><b>Titik jemput di bandara:</b> ikuti papan resmi ke Grab/Gojek lounge atau counter taksi resmi. ${PICKUPS.map(p=>`<a style="color:#fff" target="_blank" rel="noopener" href="${maps(p[1])}">${esc(p[0])}</a>`).join(" · ")}</div>`:""}
    <div class="switch">
-    <div><b>Mau opsi lain?</b><small>Day ${n} punya Opsi ${other.id}: ${esc(other.name)}</small></div>
-    <a class="btn solid" href="#/day/${n}/${other.id}">Lihat Opsi ${other.id} →</a>
+    <div><b>Mau opsi lain?</b><small>Day ${n} punya ${others.length} opsi lain</small></div>
+    <div class="otherchips">${others.map(x=>`<a class="btn" href="#/day/${n}/${x.id}">Opsi ${x.id}: ${esc(x.name)}</a>`).join("")}</div>
    </div>
    <div class="pager">
     ${prev?`<a class="btn" href="#/day/${prev.n}">← Day ${prev.n}</a>`:`<a class="btn" href="#/day/${n}">← Semua opsi Day ${n}</a>`}
-    ${next?`<a class="btn" href="#/day/${next.n}">Day ${next.n}: ${esc(next.title)} →</a>`:`<a class="btn" href="#/transport">Lihat transport →</a>`}
+    ${next?`<a class="btn" href="#/day/${next.n}">Day ${next.n}: ${esc(next.title)} →</a>`:`<a class="btn" href="#/pulang">Hari pulang →</a>`}
    </div>
   </div>`;
 }
 
-function transportPage(){
+function pulangPage(){
   $app.innerHTML=`<div class="wrap">
    <div class="pagehead">
-    <div class="crumbs"><a href="#/">Home</a> / Transport</div>
-    <div class="kicker" style="margin-top:20px">GETTING AROUND</div>
-    <h1>Transport di Bali</h1>
-    <p class="lead">Bali luas dan macet, jadi transport adalah bagian paling penting. Untuk 7 orang, kombinasi terbaik: transfer bandara pre-book + mobil/van dengan driver untuk hari eksplor, dan Grab/Gojek untuk jarak pendek.</p>
+    <div class="crumbs"><a href="#/">Home</a> / <span>Hari pulang</span></div>
+    <div class="kicker" style="margin-top:20px">DAY 05 · Senin, 14 Des · PULANG</div>
+    <h1>Hari pulang</h1>
+    <p class="lead" style="max-width:700px">Tidak ada agenda wisata di Day 5. Penerbangan pulang 07.00 (asumsi pagi, WITA), jadi malam sebelumnya wajib packing dan tidur lebih awal.</p>
    </div>
-   <div class="note"><b>Catatan harga:</b> angka di bawah indikatif dari hasil pencarian (platform & vendor berbeda-beda, bisa berubah musim liburan). Bandingkan beberapa penyedia, minta konfirmasi tertulis tentang jam, area layanan, bahan bakar, dan biaya overtime.</div>
+   <div class="note warn"><b>Asumsi:</b> jam 07.00 = pagi, waktu Bali. Nomor penerbangan pulang belum ada di data; isi/cek di tiket pulang. Terminal juga cek di tiket.</div>
+   <div class="tl">${stopsHtml(PULANG)}</div>
+   <h3 class="h3s">Transport ke bandara</h3>
    <div class="tgrid">
-   ${TRANSPORT.map(t=>`
+    <div class="tcard rec"><span class="badge">REKOMENDASI</span><h3>Pre-book transfer / van</h3><p>Dini hari susah dapat ojol. Pre-book van/transfer dan konfirmasi sehari sebelumnya. Untuk 7 orang + koper: 1 van atau 2 mobil.</p><div class="links">${[["Klook transfer","https://www.klook.com/en-MY/activity/794-airport-transfers-bali"],["Traveloka transfer","https://traveloka.com/en-id/airport-transfer/to/bali"],["Blacklane","https://www.blacklane.com/en/airport-transfer-bali"]].map(l=>linkBtn(l)).join("")}</div></div>
+    <div class="tcard"><span class="badge" style="background:#6d7b75">ALTERNATIF</span><h3>Grab Advance Booking</h3><p>Jadwalkan 2 GrabCar untuk 04.15. Cek ketersediaan sebelumnya.</p><div class="links">${[["Grab","https://www.grab.com/id/"],["Gojek","https://www.gojek.com/"]].map(l=>linkBtn(l)).join("")}</div></div>
+    <div class="tcard"><span class="badge" style="background:#6d7b75">MOTOR</span><h3>Motor ke bandara?</h3><p>Tidak disarankan karena bawa koper. Kalau pakai motor sewaan, pastikan dikembalikan sebelum berangkat (cek jam operasional penyewa).</p></div>
+   </div>
+   <div class="pager"><a class="btn" href="#/day/4">← Day 4</a><a class="btn" href="#/transport">Lihat transport →</a></div>
+  </div>`;
+}
+
+function transportPage(){
+  const sec=(type,title,desc)=>`
+   <h3 class="h3s">${title}</h3><p class="lead" style="max-width:700px;margin-bottom:6px">${desc}</p>
+   <div class="tgrid">
+   ${TRANSPORT.filter(t=>t.type===type).map(t=>`
     <div class="tcard${t.rec?" rec":""}">
      <span class="badge" ${t.rec?"":'style="background:#6d7b75"'}>${esc(t.badge)}</span>
      <h3>${esc(t.name)}</h3>
      <div class="price">${esc(t.price)}</div>
      <p>${esc(t.desc)}</p>
-     <div class="links">${t.links.map(l=>`<a class="btn" target="_blank" rel="noopener" href="${l[1]}">${esc(l[0])} ↗</a>`).join("")}</div>
+     <div class="links">${t.links.map(l=>linkBtn(l)).join("")}</div>
     </div>`).join("")}
+   </div>`;
+  $app.innerHTML=`<div class="wrap">
+   <div class="pagehead">
+    <div class="crumbs"><a href="#/">Home</a> / Transport</div>
+    <div class="kicker" style="margin-top:20px">GETTING AROUND</div>
+    <h1>Transport di Bali</h1>
+    <p class="lead" style="max-width:700px">Base kalian di ${esc(HOTEL_NAME)}. Mobil + driver paling nyaman untuk hari jauh (Uluwatu, Ubud, Nusa Penida), motor atau ojol motor cocok untuk jarak dekat seperti Legian–Kuta–Seminyak–Canggu.</p>
    </div>
-   <h3 class="h3s">Saran per hari</h3>
+   <div class="note"><b>Catatan harga:</b> angka di bawah indikatif dari hasil pencarian; bisa berubah musim liburan. Bandingkan beberapa penyedia dan konfirmasi jam, area layanan, bensin, dan overtime.</div>
+   ${sec("car","🚗 Opsi mobil","Cocok untuk grup, bawa koper, hari panjang, dan malam hari.")}
+   ${sec("bike","🏍 Opsi motor","Murah dan gesit, tapi ada syarat dan risiko. Desember umumnya musim hujan: bawa jas hujan dan hindari ngebut di jalan licin.")}
+   <div class="note warn"><b>Syarat & keselamatan motor:</b> bawa SIM C dan IDP (turis asing), STNK dari penyewa, dan pakai helm. Jalan Bali padat dan sempit; jangan menyetir setelah minum. Kalau tidak ada yang nyaman bermotor, pakai GoRide/GrabBike.</div>
+   <h3 class="h3s">Mobil vs motor per hari</h3>
    <div class="tablewrap"><table class="cmp">
-    <tr><th>Hari</th><th>Kebutuhan</th><th>Saran</th></tr>
-    <tr><td>Day 1</td><td>Bandara → hotel, lalu area dekat</td><td>Transfer pre-book (van) atau 2 GrabCar/GoCar; jalan kaki/ojol pendek di Seminyak</td></tr>
-    <tr><td>Day 2</td><td>Selatan Bali, banyak titik, jarak jauh</td><td>Mobil/van + driver 10–12 jam</td></tr>
-    <tr><td>Day 3</td><td>Ubud (±1–1,5 jam sekali jalan)</td><td>Mobil/van + driver 10 jam</td></tr>
-    <tr><td>Day 4</td><td>Canggu / Tanah Lot (macet sore); nightlife malam</td><td>Siang: mobil + driver. Malam: Grab/Gojek, jangan menyetir setelah minum</td></tr>
-    <tr><td>Day 5</td><td>Check-out → bandara</td><td>Van/2 GrabCar dipesan lebih awal; buffer waktu cukup</td></tr>
+    <tr><th>Hari</th><th>Kebutuhan</th><th>🚗 Mobil</th><th>🏍 Motor</th></tr>
+    <tr><td>Day 1</td><td>Bandara → hotel, sekitar Legian/Seminyak/Kuta</td><td>Van/2 GrabCar dari bandara</td><td>Ojol motor jarak pendek; bandara tetap mobil karena koper</td></tr>
+    <tr><td>Day 2</td><td>Bali selatan / Nusa Penida</td><td>Van + driver 10–12 jam</td><td>Opsi 3/6 cocok; Uluwatu capek; Nusa Penida tidak disarankan</td></tr>
+    <tr><td>Day 3</td><td>Ubud / Kintamani / Bedugul</td><td>Van + driver 10–12 jam</td><td>Ubud bisa; Kintamani & Bedugul tidak disarankan</td></tr>
+    <tr><td>Day 4</td><td>Beach club Canggu/Seminyak, malam terakhir</td><td>Van siang; Grab malam</td><td>Siang boleh; malam jangan</td></tr>
+    <tr><td>Day 5</td><td>Bandara 04.15</td><td>Pre-book van / Grab Advance</td><td>Tidak disarankan</td></tr>
    </table></div>
    <h3 class="h3s">Titik penting di Google Maps</h3>
    <div class="actions">${PICKUPS.map(p=>`<a class="btn map" target="_blank" rel="noopener" href="${maps(p[1])}">📍 ${esc(p[0])}</a>`).join("")}</div>
@@ -624,6 +872,27 @@ function notFound(){
   $app.innerHTML=`<div class="wrap"><div class="pagehead"><h1>Halaman tidak ditemukan</h1><p class="lead">Coba kembali ke <a href="#/" style="color:var(--teal)">Home</a>.</p></div></div>`;
 }
 
+/* ============ INTERAKSI (tab transport, filter) ============ */
+document.addEventListener("click",e=>{
+  const tab=e.target.closest&&e.target.closest(".tab");
+  if(tab){
+    const box=tab.closest(".tbox");
+    box.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===tab));
+    box.querySelectorAll(".tpanel").forEach(p=>p.classList.toggle("on",p.dataset.p===tab.dataset.t));
+    return;
+  }
+  const fc=e.target.closest&&e.target.closest(".fchip");
+  if(fc){
+    document.querySelectorAll(".fchip").forEach(c=>c.classList.toggle("on",c===fc));
+    const f=fc.dataset.f;
+    document.querySelectorAll("#optgrid .optcard").forEach((c,i)=>{
+      const show=f==="all"||c.dataset.cat===f;
+      c.style.display=show?"":"none";
+      if(show){c.classList.remove("pop");void c.offsetWidth;c.style.setProperty("--d",(i%6)*0.05+"s");c.classList.add("pop")}
+    });
+  }
+});
+
 /* ============ ROUTER ============ */
 function router(){
   const p=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
@@ -634,6 +903,7 @@ function router(){
   else if(r==="day"&&p[1])dayPage(+p[1]);
   else if(r==="day")dayPage(1);
   else if(r==="transport")transportPage();
+  else if(r==="pulang")pulangPage();
   else if(r==="budget")budgetPage();
   else notFound();
   window.scrollTo(0,0);
@@ -641,6 +911,7 @@ function router(){
 }
 window.addEventListener("hashchange",router);
 router();
+
 </script>
 <script>
 /* ============ FX / ANIMASI ============ */
@@ -760,7 +1031,7 @@ router();
       io=new IntersectionObserver(es=>es.forEach(e=>{
         if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.dataset.count)countUp(e.target)}
       }),{threshold:.1,rootMargin:"0px 0px -40px 0px"});
-      const sel=".stat,.day,.optcard,.stop,.tcard,.budgetcard,.meta,.switch,.note,.banner,.section-top,.pagehead>*,.tablewrap,.actions,.pager,.h3s";
+      const sel=".stat,.flight,.fchips,.tbox,.day,.optcard,.stop,.tcard,.budgetcard,.meta,.switch,.note,.banner,.section-top,.pagehead>*,.tablewrap,.actions,.pager,.h3s";
       const groups=new Map();
       app.querySelectorAll(sel).forEach(el=>{
         const k=el.parentElement;const n=(groups.get(k)||0);groups.set(k,n+1);
